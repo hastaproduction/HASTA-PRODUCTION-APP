@@ -303,3 +303,18 @@ body::after{
 @media(prefers-reduced-motion:reduce){
   body::before,body::after{animation:none}
 }
+
+
+/* Écran de lancement signature HASTA PRODUCTION */
+.hp-splash{overflow:hidden;background:radial-gradient(circle at 50% 43%,rgba(53,232,117,.2),transparent 17rem),radial-gradient(circle at 50% 58%,rgba(240,68,68,.09),transparent 27rem),#040705!important}
+.hp-splash:before,.hp-splash:after{content:"";position:absolute;left:50%;top:43%;width:230px;height:230px;border:1px solid rgba(53,232,117,.22);border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 35px rgba(53,232,117,.08),inset 0 0 35px rgba(53,232,117,.04);animation:hpSplashOrbit 5s linear infinite;pointer-events:none}
+.hp-splash:after{width:285px;height:285px;border-color:rgba(240,68,68,.16);border-style:dashed;animation:hpSplashOrbit 18s linear infinite reverse}
+.hp-splash-inner{position:relative;z-index:1}
+.hp-splash-mark{width:118px;height:118px;filter:drop-shadow(0 0 16px rgba(53,232,117,.5)) drop-shadow(0 0 38px rgba(53,232,117,.2))}
+.hp-splash-name{font-size:clamp(1.3rem,5vw,1.75rem);letter-spacing:3px}
+.hp-splash-tag{font-size:.65rem;letter-spacing:3.5px}
+.hp-loader{width:170px;height:3px;margin:25px auto 0;overflow:hidden;border-radius:99px;background:rgba(255,255,255,.12);box-shadow:0 0 16px rgba(53,232,117,.13)}
+.hp-loader:after{width:42%;border-radius:99px}
+@keyframes hpSplashOrbit{from{transform:translate(-50%,-50%) rotate(0deg)}to{transform:translate(-50%,-50%) rotate(360deg)}}
+@media(max-width:760px){.hp-splash:before{width:190px;height:190px}.hp-splash:after{width:240px;height:240px}.hp-splash-mark{width:100px;height:100px}}
+@media(prefers-reduced-motion:reduce){.hp-splash:before,.hp-splash:after,.hp-splash-mark{animation:none}}
