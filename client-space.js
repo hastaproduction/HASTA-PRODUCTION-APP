@@ -4,7 +4,7 @@ import {
   signInWithEmailAndPassword, signOut, updateProfile
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 import {
-  getFirestore, doc, setDoc, getDoc, collection, query, where, getDocs, addDoc
+  getFirestore, doc, setDoc, getDoc, collection, query, where, getDocs, addDoc, updateDoc
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
 const firebaseConfig = {
@@ -115,6 +115,7 @@ async function showAccount(user) {
         $("clientOrdersList").appendChild(li);
       });
     }
+    if ((user.email || "").toLowerCase() === ADMIN_EMAIL) await showAdminDashboard(user);
   } catch (error) {
     $("clientOrderCount").textContent = "—";
     $("clientOrdersMessage").textContent = "Historique indisponible pour le moment. Vérifiez les règles de sécurité Firestore.";
@@ -140,6 +141,106 @@ $("clientLogout").addEventListener("click", async () => {
   }
 });
 
+
+
+/* TABLEAU DE BORD ADMINISTRATEUR — accès réservé par e-mail et règles Firestore */
+const ADMIN_EMAIL = "abdoualioumaiga32@gmail.com".toLowerCase();
+const ADMIN_STATUSES = ["Reçue", "En cours", "Terminée", "Annulée"];
+
+async function showAdminDashboard(user) {
+  if ((user.email || "").toLowerCase() !== ADMIN_EMAIL) return;
+
+  let panel = $("adminDashboard");
+  if (!panel) {
+    panel = document.createElement("section");
+    panel.id = "adminDashboard";
+    panel.className = "admin-dashboard";
+    panel.innerHTML = '<div class="admin-heading"><div><span class="client-kicker">Administration sécurisée</span><h3>Gestion des commandes</h3></div><span class="admin-mark">HP ADMIN</span></div><p class="admin-intro">Toutes les commandes reçues par HASTA PRODUCTION.</p><div class="admin-summary"><span>Commandes enregistrées</span><strong id="adminTotal">0</strong></div><p id="adminFeedback" class="admin-feedback" aria-live="polite">Chargement des commandes…</p><div id="adminOrders" class="admin-orders"></div>';
+    $("clientLogout").before(panel);
+  }
+
+  const list = $("adminOrders");
+  const feedbackBox = $("adminFeedback");
+  const total = $("adminTotal");
+  list.replaceChildren();
+  feedbackBox.textContent = "Chargement des commandes…";
+
+  try {
+    const snapshot = await getDocs(collection(db, "orders"));
+    total.textContent = String(snapshot.size);
+    if (snapshot.empty) {
+      feedbackBox.textContent = "Aucune commande enregistrée pour le moment.";
+      return;
+    }
+    feedbackBox.textContent = "Vous pouvez consulter chaque demande et mettre son statut à jour.";
+
+    const orders = snapshot.docs.map((item) => ({ id: item.id, data: item.data() }));
+    orders.sort((a, b) => String(b.data.createdAt || "").localeCompare(String(a.data.createdAt || "")));
+
+    orders.forEach(({ id, data }) => {
+      const card = document.createElement("article");
+      card.className = "admin-order-card";
+
+      const title = document.createElement("h4");
+      title.textContent = data.service || "Commande sans titre";
+
+      const details = document.createElement("p");
+      details.className = "admin-order-details";
+      details.textContent = "Client : " + (data.customerName || "Non renseigné") +
+        " · E-mail : " + (data.customerEmail || "Non renseigné");
+
+      const description = document.createElement("p");
+      description.className = "admin-order-description";
+      description.textContent = data.description || "Aucune description.";
+
+      const date = document.createElement("small");
+      date.textContent = "Date : " + (data.createdAt || "Non renseignée");
+
+      const controls = document.createElement("div");
+      controls.className = "admin-order-controls";
+      const select = document.createElement("select");
+      select.setAttribute("aria-label", "Statut de la commande");
+      ADMIN_STATUSES.forEach((status) => {
+        const option = document.createElement("option");
+        option.value = status;
+        option.textContent = status;
+        select.appendChild(option);
+      });
+      select.value = ADMIN_STATUSES.includes(data.status) ? data.status : "Reçue";
+
+      const save = document.createElement("button");
+      save.type = "button";
+      save.className = "admin-save-status";
+      save.textContent = "Enregistrer le statut";
+      save.addEventListener("click", async () => {
+        save.disabled = true;
+        save.textContent = "Mise à jour…";
+        try {
+          await updateDoc(doc(db, "orders", id), { status: select.value });
+          feedbackBox.textContent = "Statut mis à jour avec succès.";
+          feedbackBox.className = "admin-feedback success";
+          save.textContent = "Enregistré ✓";
+        } catch (error) {
+          console.error("Mise à jour du statut :", error);
+          feedbackBox.textContent = "Mise à jour refusée. Vérifiez les règles Firestore publiées.";
+          feedbackBox.className = "admin-feedback error";
+          save.textContent = "Réessayer";
+        } finally {
+          save.disabled = false;
+        }
+      });
+
+      controls.append(select, save);
+      card.append(title, details, description, date, controls);
+      list.appendChild(card);
+    });
+  } catch (error) {
+    console.error("Chargement du tableau administrateur :", error);
+    total.textContent = "—";
+    feedbackBox.textContent = "Accès refusé ou impossible de charger les commandes. Vérifiez les règles Firestore.";
+    feedbackBox.className = "admin-feedback error";
+  }
+}
 
 /* ENREGISTREMENT DES COMMANDES CLIENT */
 const orderForm = $("orderForm");
