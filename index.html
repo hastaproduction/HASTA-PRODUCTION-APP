@@ -764,6 +764,11 @@ header{background:rgba(7,11,9,.94)}
   #backToTop{bottom:145px}
 }
 
+
+.btn-install{background:transparent;color:var(--green);border-color:#35e875;cursor:pointer;font:inherit;font-weight:800}
+.btn-install:hover{background:#35e875;color:#06100a}
+@media(max-width:760px){.hero .actions{display:grid;grid-template-columns:1fr}.hero .actions .btn{width:100%}}
+
 </style>
   
 <!-- Google Analytics -->
@@ -838,6 +843,7 @@ HASTA <span>PRODUCTION</span>
 <div class="actions">
 <a class="btn" href="#services">Découvrir nos services ↗</a>
 <a class="btn btn-outline" href="#realisations">Voir nos réalisations</a>
+<button class="btn btn-install" id="installAppBtn" type="button">＋ Installer l'application</button>
 </div>
 
 <div class="hero-note">
@@ -1320,6 +1326,32 @@ closeLightbox();
     alert("Lien du site copié !");
   }
   }
+
+
+/* INSTALLATION DE L'APPLICATION */
+let deferredInstallPrompt = null;
+const installAppBtn = document.getElementById("installAppBtn");
+if (installAppBtn) {
+  window.addEventListener("beforeinstallprompt", (event) => {
+    event.preventDefault();
+    deferredInstallPrompt = event;
+    installAppBtn.hidden = false;
+    installAppBtn.textContent = "＋ Installer HASTA PRODUCTION";
+  });
+  installAppBtn.addEventListener("click", async () => {
+    if (!deferredInstallPrompt) {
+      alert("Pour installer HASTA PRODUCTION : ouvre le menu ⋮ de Chrome puis choisis « Installer l'application » ou « Ajouter à l'écran d'accueil ».");
+      return;
+    }
+    deferredInstallPrompt.prompt();
+    await deferredInstallPrompt.userChoice;
+    deferredInstallPrompt = null;
+  });
+  window.addEventListener("appinstalled", () => {
+    installAppBtn.textContent = "✓ Application installée";
+    installAppBtn.disabled = true;
+  });
+}
 
 document.getElementById("orderForm").addEventListener("submit", function(e) {
   e.preventDefault();
