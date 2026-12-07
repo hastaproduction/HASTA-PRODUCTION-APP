@@ -671,3 +671,95 @@ header{
 @media(prefers-reduced-motion:reduce){
   .menu,.links{transition:none!important}
 }
+
+
+/* PORTFOLIO INTERACTIF — filtres et visionneuse enrichie */
+.portfolio-filters{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin:0 0 14px;
+}
+.portfolio-filter{
+  appearance:none;
+  border:1px solid rgba(120,255,165,.22);
+  border-radius:999px;
+  padding:10px 16px;
+  min-height:42px;
+  background:rgba(255,255,255,.035);
+  color:#dce8df;
+  font:inherit;
+  font-size:.86rem;
+  font-weight:750;
+  cursor:pointer;
+  transition:background .2s ease,border-color .2s ease,color .2s ease,transform .2s ease;
+}
+.portfolio-filter:hover{
+  border-color:var(--hp-green,#42f58a);
+  color:#fff;
+  transform:translateY(-2px);
+}
+.portfolio-filter.active{
+  color:#06100a;
+  border-color:var(--hp-green,#42f58a);
+  background:linear-gradient(135deg,#53f596,#21c96b);
+  box-shadow:0 6px 22px rgba(53,232,117,.18);
+}
+.portfolio-count{
+  color:#9eada3;
+  font-size:.82rem;
+  margin:0 0 20px;
+}
+.work[hidden]{display:none!important}
+.lightbox{gap:12px}
+.lightbox-content{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  width:min(100%,1100px);
+  min-width:0;
+}
+.lightbox-caption{
+  color:#e9f6ed;
+  font-weight:750;
+  text-align:center;
+  margin:13px 0 0;
+}
+.lightbox-nav{
+  flex:0 0 48px;
+  width:48px;
+  height:48px;
+  border:1px solid rgba(66,245,138,.38);
+  border-radius:50%;
+  color:#eaffef;
+  background:rgba(20,35,26,.82);
+  font-size:2rem;
+  line-height:1;
+  display:grid;
+  place-items:center;
+  cursor:pointer;
+  transition:background .2s ease,border-color .2s ease,transform .2s ease;
+}
+.lightbox-nav:hover:not(:disabled){
+  background:#35e875;
+  color:#06100a;
+  border-color:#35e875;
+  transform:scale(1.06);
+}
+.lightbox-nav:disabled{opacity:.35;cursor:not-allowed}
+.portfolio-filter:focus-visible,.lightbox-nav:focus-visible,.lightbox-close:focus-visible{
+  outline:3px solid #fff;
+  outline-offset:3px;
+}
+@media(max-width:600px){
+  .portfolio-filters{gap:8px}
+  .portfolio-filter{padding:9px 13px;font-size:.8rem}
+  .lightbox{gap:5px;padding-left:7px;padding-right:7px}
+  .lightbox-nav{flex-basis:38px;width:38px;height:38px;font-size:1.7rem}
+  .lightbox-content{width:calc(100% - 86px)}
+  .lightbox img{max-height:78vh}
+}
+@media(prefers-reduced-motion:reduce){
+  .portfolio-filter,.lightbox-nav{transition:none}
+}
