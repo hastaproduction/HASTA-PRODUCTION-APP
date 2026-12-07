@@ -1,0 +1,1325 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta name="google-site-verification" content="w8sChzP6yHBB8wZP-Mh_9TW6ahSqtbTWmcj_FzluugQ" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090b0d">
+<meta name="description" content="HASTA PRODUCTION — Création de chansons, design graphique, vidéos publicitaires, sites web et créations par intelligence artificielle.">
+  <link rel="icon" type="image/png" href="https://hastaproduction.github.io/Hasta-pro/images/logo.png">
+<link rel="apple-touch-icon" href="https://hastaproduction.github.io/Hasta-pro/images/logo.png">
+<title>HASTA PRODUCTION | La passion de la créativité</title>
+<meta name="description" content="HASTA PRODUCTION : création de logos, affiches publicitaires, vidéos, chansons personnalisées, sites web et créations numériques. La passion de la créativité.">
+
+<meta name="keywords" content="Hasta Production, création graphique, design, publicité, vidéo, musique, création de sites web, Mali">
+
+<meta name="author" content="Abdou Aliou Maïga">
+
+<meta name="robots" content="index, follow">
+  <meta property="og:type" content="website">
+<meta property="og:title" content="HASTA PRODUCTION | La passion de la créativité">
+<meta property="og:description" content="Création graphique, vidéos publicitaires, musique, sites web et solutions numériques.">
+<meta property="og:url" content="https://hastaproduction.github.io/Hasta-pro/">
+<meta property="og:image" content="https://hastaproduction.github.io/Hasta-pro/images/apercu-site.jpg">
+
+<style>
+:root{
+--bg:#090b0d;
+--panel:#111518;
+--panel2:#171d20;
+--text:#f4f7f5;
+--muted:#a5afaa;
+--green:#35e875;
+--red:#f04444;
+--line:#26302c
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+margin:0;
+background:var(--bg);
+color:var(--text);
+font-family:Inter,Arial,sans-serif;
+line-height:1.6
+}
+a{color:inherit;text-decoration:none}
+.container{width:min(1120px,91%);margin:auto}
+
+.topline{
+height:3px;
+background:linear-gradient(90deg,var(--green),#101714 55%,var(--red))
+}
+
+header{
+position:sticky;
+top:0;
+z-index:20;
+background:rgba(9,11,13,.92);
+backdrop-filter:blur(14px);
+border-bottom:1px solid rgba(255,255,255,.07)
+}
+
+.nav{
+height:76px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:20px
+}
+
+.brand{
+display:flex;
+align-items:center;
+gap:11px;
+font-weight:900;
+letter-spacing:.5px;
+font-size:1.08rem
+}
+.brand-image{
+width:48px;
+height:48px;
+object-fit:contain;
+border-radius:8px;
+flex-shrink:0
+}
+.brand-copy{display:block}
+.brand span{color:var(--green)}
+.brand small{
+display:block;
+font-size:.57rem;
+letter-spacing:3px;
+color:var(--muted);
+font-weight:600
+}
+
+.links{
+display:flex;
+align-items:center;
+gap:25px;
+color:#c7d0cb;
+font-size:.9rem
+}
+.links a:hover{color:var(--green)}
+
+.btn{
+display:inline-flex;
+align-items:center;
+justify-content:center;
+padding:12px 19px;
+border-radius:7px;
+background:var(--green);
+color:#06100a;
+font-weight:800;
+border:1px solid var(--green);
+transition:.2s
+}
+.btn:hover{
+transform:translateY(-2px);
+box-shadow:0 8px 30px #35e87530
+}
+.btn-outline{
+background:transparent;
+color:var(--text);
+border-color:#47524c
+}
+.btn-outline:hover{
+border-color:var(--green);
+color:var(--green);
+box-shadow:none
+}
+
+.menu{
+display:none;
+background:none;
+border:1px solid var(--line);
+color:white;
+border-radius:7px;
+padding:8px 11px;
+font-size:1.2rem
+}
+
+.hero{
+position:relative;
+overflow:hidden;
+padding:105px 0 92px;
+background:
+radial-gradient(ellipse at 78% 28%,#173321 0,transparent 37%),
+radial-gradient(ellipse at 5% 90%,#341818 0,transparent 30%),
+linear-gradient(135deg,#0a0e0c,#090b0d 60%)
+}
+.hero:after{
+content:"";
+position:absolute;
+inset:0;
+background-image:
+linear-gradient(#ffffff08 1px,transparent 1px),
+linear-gradient(90deg,#ffffff08 1px,transparent 1px);
+background-size:48px 48px;
+mask-image:linear-gradient(to bottom,black,transparent 85%);
+pointer-events:none
+}
+.hero-content{position:relative;z-index:1;max-width:760px}
+.eyebrow{
+color:var(--green);
+font-size:.76rem;
+letter-spacing:3px;
+font-weight:800;
+text-transform:uppercase
+}
+h1{
+font-size:clamp(2.8rem,7vw,5.8rem);
+line-height:.99;
+letter-spacing:-3px;
+margin:20px 0 22px;
+font-weight:950
+}
+h1 span{color:var(--green)}
+.hero p{
+max-width:590px;
+color:#b7c1bb;
+font-size:1.08rem;
+margin-bottom:30px
+}
+.actions{display:flex;gap:12px;flex-wrap:wrap}
+.hero-note{
+margin-top:54px;
+display:flex;
+gap:28px;
+flex-wrap:wrap;
+color:#aeb8b2;
+font-size:.83rem
+}
+.hero-note b{color:white}
+
+section{padding:82px 0}
+.section-head{max-width:660px;margin-bottom:35px}
+.section-head h2{
+font-size:clamp(2rem,4vw,3rem);
+line-height:1.1;
+margin:10px 0
+}
+.section-head p{color:var(--muted);margin:0}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:17px
+}
+.card{
+background:linear-gradient(145deg,var(--panel2),var(--panel));
+border:1px solid var(--line);
+border-radius:13px;
+padding:24px;
+min-height:205px;
+transition:.22s
+}
+.card:hover{
+transform:translateY(-5px);
+border-color:#35e87580
+}
+.ico{
+width:44px;
+height:44px;
+border-radius:10px;
+background:#35e87518;
+color:var(--green);
+display:grid;
+place-items:center;
+font-size:1.35rem;
+margin-bottom:17px
+}
+.card h3{margin:0 0 8px;font-size:1.08rem}
+.card p{margin:0;color:var(--muted);font-size:.91rem}
+
+.about{
+background:#0e1212;
+border-top:1px solid #19211d;
+border-bottom:1px solid #19211d
+}
+.about-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:55px;
+align-items:center
+}
+.about-art{
+min-height:320px;
+border-radius:18px;
+border:1px solid #29342d;
+background:
+radial-gradient(circle at 70% 25%,#245b37 0,transparent 34%),
+radial-gradient(circle at 25% 80%,#5a2020 0,transparent 32%),
+#111817;
+display:grid;
+place-items:center;
+text-align:center;
+padding:30px
+}
+.about-copy p{color:var(--muted)}
+.values{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.tag{
+font-size:.78rem;
+border:1px solid #334039;
+padding:7px 11px;
+border-radius:30px;
+color:#d8e0db
+}
+
+/* GALERIE DES REALISATIONS */
+
+.portfolio{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:16px
+}
+
+.work{
+min-height:190px;
+border-radius:13px;
+padding:20px;
+display:flex;
+flex-direction:column;
+justify-content:flex-end;
+border:1px solid #29332e;
+overflow:hidden;
+position:relative;
+background:linear-gradient(145deg,#183d29,#101613);
+cursor:zoom-in;
+isolation:isolate
+}
+
+.work:nth-child(2){background:linear-gradient(145deg,#432020,#171112)}
+.work:nth-child(3){background:linear-gradient(145deg,#202b43,#10141b)}
+.work:nth-child(4){background:linear-gradient(145deg,#3a2c18,#17140f)}
+.work:nth-child(5){background:linear-gradient(145deg,#203b3a,#101817)}
+.work:nth-child(6){background:linear-gradient(145deg,#3b203c,#171018)}
+
+.work:before{
+content:"";
+position:absolute;
+width:150px;
+height:150px;
+border:1px solid #ffffff20;
+border-radius:50%;
+right:-40px;
+top:-50px;
+box-shadow:0 0 0 18px #ffffff08,0 0 0 38px #ffffff05;
+pointer-events:none
+}
+
+.work img{
+position:absolute;
+inset:0;
+width:100%;
+height:100%;
+object-fit:cover;
+transition:transform .4s;
+z-index:-1
+}
+.work:hover img{transform:scale(1.06)}
+
+.work::after{
+content:"";
+position:absolute;
+inset:0;
+background:linear-gradient(transparent,rgba(0,0,0,.85));
+z-index:-1;
+pointer-events:none
+}
+
+.work small{
+color:#b8c6bd;
+text-transform:uppercase;
+letter-spacing:2px;
+font-size:.68rem;
+z-index:1
+}
+.work h3{
+margin:5px 0 0;
+z-index:1
+}
+
+/* VISIONNEUSE PLEIN ECRAN */
+
+.lightbox{
+display:none;
+position:fixed;
+inset:0;
+z-index:9999;
+background:rgba(0,0,0,.96);
+justify-content:center;
+align-items:center;
+padding:55px 15px 25px
+}
+
+.lightbox.active{display:flex}
+
+.lightbox img{
+max-width:100%;
+max-height:88vh;
+width:auto;
+height:auto;
+object-fit:contain;
+border-radius:8px;
+box-shadow:0 0 35px rgba(0,0,0,.5)
+}
+
+.lightbox-close{
+position:absolute;
+top:12px;
+right:20px;
+width:48px;
+height:48px;
+border:none;
+border-radius:50%;
+background:#ffffff18;
+color:white;
+font-size:34px;
+line-height:1;
+cursor:pointer;
+display:grid;
+place-items:center;
+transition:.2s
+}
+.lightbox-close:hover{
+background:var(--red);
+transform:rotate(90deg)
+}
+
+.cta{
+padding:65px 0;
+background:linear-gradient(105deg,#102518,#101513 55%,#291515);
+border-top:1px solid #24372a;
+border-bottom:1px solid #352323
+}
+.cta-inner{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:25px
+}
+.cta h2{
+font-size:clamp(1.8rem,4vw,2.7rem);
+margin:0 0 8px
+}
+.cta p{margin:0;color:#bac5bd}
+
+.contact-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:30px
+}
+.contact-panel{
+background:var(--panel);
+border:1px solid var(--line);
+border-radius:13px;
+padding:25px
+}
+.contact-panel p{color:var(--muted)}
+.contact-line{
+padding:13px 0;
+border-bottom:1px solid var(--line);
+color:#dce4df
+}
+.contact-line:last-child{border:0}
+
+footer{
+border-top:1px solid var(--line);
+padding:25px 0;
+color:#8f9a93;
+font-size:.82rem
+}
+.foot{
+display:flex;
+justify-content:space-between;
+gap:20px;
+flex-wrap:wrap
+}
+
+@media(max-width:760px){
+.links{
+display:none;
+position:absolute;
+top:76px;
+left:0;
+right:0;
+background:#0d1110;
+padding:20px 5%;
+flex-direction:column;
+align-items:flex-start;
+border-bottom:1px solid var(--line)
+}
+.links.open{display:flex}
+.menu{display:block}
+.nav>.btn{display:none}
+.grid,.portfolio{grid-template-columns:1fr 1fr}
+.about-grid,.contact-grid{grid-template-columns:1fr}
+.about-art{min-height:230px}
+.cta-inner{
+align-items:flex-start;
+flex-direction:column
+}
+.hero{padding:80px 0 65px}
+section{padding:65px 0}
+.lightbox{padding:55px 10px 20px}
+.lightbox img{max-height:85vh}
+}
+
+@media(max-width:480px){
+.grid,.portfolio{grid-template-columns:1fr}
+h1{letter-spacing:-1.8px}
+.hero-note{gap:13px}
+.card{min-height:unset}
+}
+
+.service-order {
+  display: inline-block;
+  margin-top: 18px;
+  padding: 9px 14px;
+  background: transparent;
+  border: 1px solid #35e875;
+  color: #35e875;
+  border-radius: 6px;
+  font-size: .82rem;
+  font-weight: 800;
+  transition: .2s;
+}
+
+.service-order:hover {
+  background: #35e875;
+  color: #06100a;
+  transform: translateY(-2px);
+}
+
+/* TEMOIGNAGES CLIENTS */
+
+.testimonials {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.testimonial-card {
+  background: linear-gradient(145deg, #171d20, #111518);
+  border: 1px solid #26302c;
+  border-radius: 13px;
+  padding: 24px;
+  transition: .2s;
+}
+
+.testimonial-card:hover {
+  transform: translateY(-5px);
+  border-color: #35e87580;
+}
+
+.testimonial-stars {
+  color: #35e875;
+  font-size: 1.15rem;
+  letter-spacing: 3px;
+  margin-bottom: 12px;
+}
+
+.testimonial-card p {
+  color: #c1cbc4;
+  font-size: .92rem;
+}
+
+.testimonial-author {
+  border-top: 1px solid #26302c;
+  padding-top: 14px;
+  margin-top: 18px;
+}
+
+.testimonial-author strong {
+  display: block;
+  color: white;
+}
+
+.testimonial-author small {
+  color: #35e875;
+}
+
+@media(max-width:760px) {
+  .testimonials {
+    grid-template-columns: 1fr;
+  }
+}
+  .share-site {
+  text-align: center;
+  padding: 25px;
+}
+
+.share-site button {
+  background: #00c853;
+  color: white;
+  border: none;
+  padding: 14px 25px;
+  border-radius: 30px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+  
+/* FORMULAIRE DE COMMANDE */
+#commande {
+  padding: 70px 20px;
+  background: #090b0d;
+}
+
+.order-form {
+  max-width: 600px;
+  margin: 30px auto 0;
+  padding: 30px;
+  background: #15191d;
+  border: 1px solid #292f35;
+  border-radius: 15px;
+}
+
+.order-form label {
+  display: block;
+  margin: 18px 0 8px;
+  color: white;
+  font-weight: bold;
+}
+
+.order-form input,
+.order-form select,
+.order-form textarea {
+  width: 100%;
+  padding: 14px;
+  background: #090b0d;
+  color: white;
+  border: 1px solid #3b4249;
+  border-radius: 8px;
+  font-size: 15px;
+  box-sizing: border-box;
+}
+
+.order-form input:focus,
+.order-form select:focus,
+.order-form textarea:focus {
+  outline: none;
+  border-color: #00c853;
+}
+
+.order-form button {
+  width: 100%;
+  margin-top: 25px;
+  padding: 15px;
+  background: #00c853;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.order-form button:hover {
+  background: #009b40;
+}
+  .whatsapp-float {
+  position: fixed;
+  bottom: 22px;
+  right: 18px;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 18px;
+  background: #25D366;
+  color: white;
+  text-decoration: none;
+  border-radius: 50px;
+  font-weight: bold;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+}
+
+.whatsapp-float strong {
+  font-size: 23px;
+}
+  .footer-legal {
+  margin-top: 20px;
+  text-align: center;
+}
+
+.footer-legal a {
+  color: #00c853;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.footer-legal a:hover {
+  text-decoration: underline;
+  #backToTop {
+  display: none;
+  position: fixed;
+  bottom: 85px;
+  right: 20px;
+  z-index: 9998;
+  width: 45px;
+  height: 45px;
+  border: none;
+  border-radius: 50%;
+  background: #00c853;
+  color: white;
+  font-size: 25px;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+  }
+}
+  
+/* SECTION QUESTIONS FREQUENTES */
+#faq {
+  padding: 70px 20px;
+  background: #0d1115;
+}
+
+.faq-container {
+  max-width: 800px;
+  margin: 35px auto 0;
+}
+
+.faq-container details {
+  background: #15191d;
+  border: 1px solid #292f35;
+  border-radius: 10px;
+  margin-bottom: 14px;
+  padding: 18px 20px;
+  transition: border-color 0.3s ease;
+}
+
+.faq-container details[open] {
+  border-color: #00c853;
+}
+
+.faq-container summary {
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  list-style: none;
+  position: relative;
+  padding-right: 30px;
+}
+
+.faq-container summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-container summary::after {
+  content: "+";
+  position: absolute;
+  right: 0;
+  top: -4px;
+  color: #00c853;
+  font-size: 23px;
+}
+
+.faq-container details[open] summary::after {
+  content: "−";
+}
+
+.faq-container details p {
+  color: #bbb;
+  line-height: 1.7;
+  margin: 15px 0 0;
+}
+  
+</style>
+  
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QYDQ5HCP5X"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-QYDQ5HCP5X');
+  const backToTop = document.getElementById("backToTop");
+
+window.addEventListener("scroll", function() {
+  backToTop.style.display =
+    window.scrollY > 300 ? "block" : "none";
+});
+
+backToTop.addEventListener("click", function() {
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+});
+</script>
+  
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+</head>
+
+<body>
+
+<div class="topline"></div>
+
+<header>
+<div class="container nav">
+
+<a class="brand" href="#accueil">
+<img class="brand-image" src="https://hastaproduction.github.io/Hasta-pro/images/logo.png" alt="Logo HASTA PRODUCTION">
+<span class="brand-copy">
+HASTA <span>PRODUCTION</span>
+<small>LA PASSION DE LA CRÉATIVITÉ</small>
+</span>
+</a>
+
+<nav class="links" id="navlinks">
+<a href="#accueil">Accueil</a>
+<a href="#apropos">À propos</a>
+<a href="#services">Services</a>
+<a href="#realisations">Réalisations</a>
+  <a href="#temoignages">Témoignages</a>
+  <a href="#videos">Vidéos</a>
+  <a href="#commande">Commander</a>
+  <a href="#faq">FAQ</a>
+<a href="#contact">Contact</a>
+</nav>
+
+<a class="btn" href="#contact">Nous contacter</a>
+<button class="menu" id="menubtn" aria-label="Ouvrir le menu">☰</button>
+
+</div>
+</header>
+
+<main>
+
+<section class="hero" id="accueil">
+<div class="container">
+<div class="hero-content">
+
+<div class="eyebrow">Studio créatif · Design · Production</div>
+
+<h1>DONNONS VIE<br>À VOS <span>IDÉES.</span></h1>
+
+<p>De la musique à l'image, du design au digital : nous transformons vos idées en créations qui marquent les esprits.</p>
+
+<div class="actions">
+<a class="btn" href="#services">Découvrir nos services ↗</a>
+<a class="btn btn-outline" href="#realisations">Voir nos réalisations</a>
+</div>
+
+<div class="hero-note">
+<span><b>Créativité</b> sans limites</span>
+<span><b>Qualité</b> & passion</span>
+<span><b>Votre idée</b>, notre mission</span>
+</div>
+
+</div>
+</div>
+</section>
+
+<section id="services">
+<div class="container">
+
+<div class="section-head">
+<div class="eyebrow">Ce que nous faisons</div>
+<h2>Nos services</h2>
+<p>Une solution créative pour donner plus de visibilité à vos projets, vos événements et votre activité.</p>
+</div>
+
+
+<div class="grid">
+
+<article class="card">
+<div class="ico">♫</div>
+<h3>Chansons personnalisées</h3>
+<p>Des chansons sur mesure pour mariages, anniversaires, déclarations, hommages et événements.</p>
+<a class="service-order" href="https://wa.me/22375962865?text=Bonjour%20HASTA%20PRODUCTION%2C%20je%20souhaite%20commander%20une%20chanson%20personnalis%C3%A9e." target="_blank" rel="noopener">Commander ↗</a>
+</article>
+
+<article class="card">
+<div class="ico">✦</div>
+<h3>Design graphique</h3>
+<p>Affiches, flyers, visuels publicitaires et identités graphiques qui attirent le regard.</p>
+<a class="service-order" href="https://wa.me/22375962865?text=Bonjour%20HASTA%20PRODUCTION%2C%20je%20souhaite%20commander%20un%20design%20graphique." target="_blank" rel="noopener">Commander ↗</a>
+</article>
+
+<article class="card">
+<div class="ico">▶</div>
+<h3>Vidéos publicitaires</h3>
+<p>Des contenus vidéo créatifs pour présenter votre marque, vos produits et vos services.</p>
+<a class="service-order" href="https://wa.me/22375962865?text=Bonjour%20HASTA%20PRODUCTION%2C%20je%20souhaite%20commander%20une%20vid%C3%A9o%20publicitaire." target="_blank" rel="noopener">Commander ↗</a>
+</article>
+
+<article class="card">
+<div class="ico">◈</div>
+<h3>Création de logos</h3>
+<p>Un logo distinctif pour construire une image professionnelle et reconnaissable.</p>
+<a class="service-order" href="https://wa.me/22375962865?text=Bonjour%20HASTA%20PRODUCTION%2C%20je%20souhaite%20commander%20un%20logo." target="_blank" rel="noopener">Commander ↗</a>
+</article>
+
+<article class="card">
+<div class="ico">⌘</div>
+<h3>Sites web</h3>
+<p>Des sites web modernes et adaptés aux mobiles pour développer votre présence en ligne.</p>
+<a class="service-order" href="https://wa.me/22375962865?text=Bonjour%20HASTA%20PRODUCTION%2C%20je%20souhaite%20commander%20un%20site%20web." target="_blank" rel="noopener">Commander ↗</a>
+</article>
+
+<article class="card">
+<div class="ico">✧</div>
+<h3>Créations IA</h3>
+<p>Images, concepts visuels et vidéos assistés par intelligence artificielle.</p>
+<a class="service-order" href="https://wa.me/22375962865?text=Bonjour%20HASTA%20PRODUCTION%2C%20je%20souhaite%20commander%20une%20cr%C3%A9ation%20IA." target="_blank" rel="noopener">Commander ↗</a>
+</article>
+
+</div>
+
+</div>
+</div>
+</section>
+
+<section class="about" id="apropos">
+<div class="container about-grid">
+
+<div class="about-art">
+<div>
+<img src="https://hastaproduction.github.io/Hasta-pro/images/logo.png" alt="Logo officiel HASTA PRODUCTION" style="width:min(230px,75%);height:180px;object-fit:contain;margin:0 auto 12px;display:block">
+<div class="eyebrow">HASTA PRODUCTION</div>
+<p style="color:#c1cbc4;margin-bottom:0">La passion de la créativité.</p>
+</div>
+</div>
+
+<div class="about-copy">
+<div class="eyebrow">Qui sommes-nous ?</div>
+<h2>La créativité au service de vos ambitions.</h2>
+<p>HASTA PRODUCTION est un univers de création dédié à celles et ceux qui veulent communiquer autrement. Nous réunissons imagination, technologie et savoir-faire pour donner forme à vos projets.</p>
+<p>Notre ambition : proposer des créations originales, soignées et accessibles, tout en mettant vos idées au premier plan.</p>
+<p><strong>Fondateur :</strong> Abdou Aliou Maïga</p>
+
+<div class="values">
+<span class="tag">Créativité</span>
+<span class="tag">Innovation</span>
+<span class="tag">Engagement</span>
+<span class="tag">Passion</span>
+</div>
+</div>
+
+</div>
+</section>
+
+<!-- SECTION REALISATIONS -->
+
+<section id="realisations">
+<div class="container">
+
+<div class="section-head">
+<div class="eyebrow">Notre univers créatif</div>
+<h2>Nos réalisations</h2>
+<p>Un aperçu des domaines dans lesquels nous donnons vie aux idées. Appuie sur une image pour la visionner en plein écran.</p>
+</div>
+
+<div class="portfolio">
+
+<div class="work" role="button" tabindex="0" aria-label="Voir les chansons sur mesure en plein écran">
+<img src="https://hastaproduction.github.io/Hasta-pro/images/realisation-musique.jpg" alt="Chansons personnalisées">
+<small>Musique</small>
+<h3>Chansons sur mesure</h3>
+</div>
+
+<div class="work" role="button" tabindex="0" aria-label="Voir les affiches et flyers en plein écran">
+<img src="https://hastaproduction.github.io/Hasta-pro/images/realisation-design.jpg" alt="Affiches et flyers">
+<small>Communication</small>
+<h3>Affiches & flyers</h3>
+</div>
+
+<div class="work" role="button" tabindex="0" aria-label="Voir les vidéos publicitaires en plein écran">
+<img src="https://hastaproduction.github.io/Hasta-pro/images/realisation-video.jpg" alt="Vidéos publicitaires">
+<small>Vidéo</small>
+<h3>Publicité & montage</h3>
+</div>
+
+<div class="work" role="button" tabindex="0" aria-label="Voir les créations de logos en plein écran">
+<img src="https://hastaproduction.github.io/Hasta-pro/images/realisation-logo.jpg" alt="Création de logos">
+<small>Identité</small>
+<h3>Logos & branding</h3>
+</div>
+
+<div class="work" role="button" tabindex="0" aria-label="Voir les sites web en plein écran">
+<img src="https://hastaproduction.github.io/Hasta-pro/images/realisation-site.jpg" alt="Création de sites web">
+<small>Digital</small>
+<h3>Sites web</h3>
+</div>
+
+<div class="work" role="button" tabindex="0" aria-label="Voir les créations IA en plein écran">
+<img src="https://hastaproduction.github.io/Hasta-pro/images/realisation-ia.jpg" alt="Créations par intelligence artificielle">
+<small>Innovation</small>
+<h3>Créations IA</h3>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- FENETRE DE VISIONNAGE -->
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Visionneuse de réalisations">
+
+<button class="lightbox-close" id="lightboxClose" aria-label="Fermer la visionneuse">&times;</button>
+
+<img id="lightboxImage" src="" alt="Réalisation HASTA PRODUCTION">
+
+</div>
+  
+<!-- TEMOIGNAGES CLIENTS -->
+
+<section id="temoignages">
+  <div class="container">
+
+    <div class="section-head">
+      <div class="eyebrow">Ils nous font confiance</div>
+      <h2>Ce que disent nos clients</h2>
+      <p>La satisfaction de nos clients est notre plus belle récompense.</p>
+    </div>
+
+    <div class="testimonials">
+
+      <article class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p>« Une création magnifique et un travail réalisé avec beaucoup de créativité. Je recommande vivement ! »</p>
+        <div class="testimonial-author">
+          <strong>Client HASTA PRODUCTION</strong>
+          <small>Design graphique</small>
+        </div>
+      </article>
+
+      <article class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p>« Une chanson personnalisée qui correspond parfaitement à mes attentes. Merci pour ce beau travail ! »</p>
+        <div class="testimonial-author">
+          <strong>Client HASTA PRODUCTION</strong>
+          <small>Chanson personnalisée</small>
+        </div>
+      </article>
+
+      <article class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p>« Une belle expérience, de bonnes idées et un résultat très satisfaisant. Je suis content du service. »</p>
+        <div class="testimonial-author">
+          <strong>Client HASTA PRODUCTION</strong>
+          <small>Création numérique</small>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+ <section id="videos">
+  <div class="section-title">
+    <h2>Nos vidéos</h2>
+    <p>Découvrez quelques-unes de nos productions vidéo.</p>
+  </div>
+
+  <div class="video-grid">
+    <div class="video-card">
+      <video controls poster="images/realisation-video.jpg">
+        <source src="https://hastaproduction.github.io/Hasta-pro/images/video1.mp4" type="video/mp4">
+        Votre navigateur ne supporte pas la lecture vidéo.
+      </video>
+      <h3>Production audiovisuelle</h3>
+    </div>
+  </div>
+ </section> 
+
+<section class="cta">
+<div class="container cta-inner">
+
+<div>
+<div class="eyebrow">Un projet en tête ?</div>
+<h2>Faisons quelque chose d'exceptionnel.</h2>
+<p>Parle-nous de ton idée. Nous allons lui donner vie.</p>
+</div>
+
+<a class="btn" href="#contact">Démarrer un projet ↗</a>
+
+</div>
+</section>
+  
+<section id="commande">
+  <div class="section-title">
+    <h2>Passer une commande</h2>
+    <p>Présentez-nous votre projet, nous vous contacterons rapidement.</p>
+  </div>
+
+  <div class="order-form">
+    <form id="orderForm">
+      <label for="nom">Votre nom</label>
+      <input type="text" id="nom" placeholder="Entrez votre nom" required>
+
+      <label for="service">Service souhaité</label>
+      <select id="service" required>
+        <option value="">Choisir un service</option>
+        <option>Création de logo</option>
+        <option>Affiche publicitaire</option>
+        <option>Vidéo publicitaire</option>
+        <option>Chanson personnalisée</option>
+        <option>Création de site web</option>
+        <option>Création avec intelligence artificielle</option>
+        <option>Autre service</option>
+      </select>
+
+      <label for="description">Description de votre projet</label>
+      <textarea id="description" rows="5" placeholder="Décrivez votre besoin..." required></textarea>
+
+      <button type="submit">Envoyer ma commande sur WhatsApp</button>
+    </form>
+  </div>
+</section>
+  
+<section id="faq">
+  <div class="section-title">
+    <h2>Questions fréquentes</h2>
+    <p>Tout ce que vous devez savoir avant de commander.</p>
+  </div>
+
+  <div class="faq-container">
+    <details>
+      <summary>Quels services propose HASTA PRODUCTION ?</summary>
+      <p>Nous proposons du design graphique, des logos, des vidéos publicitaires, des chansons personnalisées, des sites web et des créations avec l'intelligence artificielle.</p>
+    </details>
+
+    <details>
+      <summary>Comment passer une commande ?</summary>
+      <p>Remplissez notre formulaire de commande sur le site et envoyez votre demande directement sur WhatsApp.</p>
+    </details>
+
+    <details>
+      <summary>Quels sont les délais de réalisation ?</summary>
+      <p>Les délais dépendent du type de projet et de sa complexité. Ils vous seront communiqués après étude de votre demande.</p>
+    </details>
+
+    <details>
+      <summary>Comment effectuer un paiement ?</summary>
+      <p>Les modalités de paiement vous seront communiquées lors de la confirmation de votre commande.</p>
+    </details>
+
+    <details>
+      <summary>Peut-on demander des modifications ?</summary>
+      <p>Oui, les possibilités de modification sont définies selon le service commandé.</p>
+    </details>
+
+    <details>
+      <summary>Comment vous contacter ?</summary>
+      <p>Vous pouvez nous contacter directement sur WhatsApp au +223 75 96 28 65.</p>
+    </details>
+  </div>
+</section>
+
+<section id="contact">
+<div class="container">
+
+<div class="section-head">
+<div class="eyebrow">Restons en contact</div>
+<h2>Parlons de ton projet.</h2>
+<p>Une commande, une question ou une collaboration ? Contacte HASTA PRODUCTION.</p>
+</div>
+
+<div class="contact-grid">
+
+<div class="contact-panel">
+<h3>Contact direct</h3>
+<p>Le moyen le plus simple pour discuter de ton besoin et recevoir les informations sur les prestations.</p>
+
+<div class="contact-line">
+✉ Email :
+<a href="mailto:hastaproduction223@gmail.com"><strong>hastaproduction223@gmail.com</strong></a>
+</div>
+
+<div class="contact-line">📍 Mali</div>
+
+<div class="contact-line">
+◉ WhatsApp :
+<a href="https://wa.me/22375962865?text=Bonjour%20HASTA%20PRODUCTION%2C%20je%20souhaite%20des%20informations%20sur%20vos%20services." target="_blank" rel="noopener">
+<strong>+223 75 96 28 65</strong>
+</a>
+</div>
+</div>
+
+<div class="contact-panel">
+<h3>Prêt à commander ?</h3>
+<p>Explique-nous ce que tu souhaites créer. Nous pourrons discuter des détails, du délai et du tarif.</p>
+
+<a class="btn" href="https://wa.me/22375962865?text=Bonjour%20HASTA%20PRODUCTION%2C%20je%20souhaite%20des%20informations%20sur%20vos%20services." target="_blank" rel="noopener">
+Écrire sur WhatsApp ↗
+</a>
+
+<p style="font-size:.78rem;margin-top:15px">Contact direct avec HASTA PRODUCTION au +223 75 96 28 65.</p>
+</div>
+
+</div>
+</div>
+  <div class="social-links">
+  <a href="https://wa.me/22375962865" target="_blank">WhatsApp</a>
+  <a href="https://www.facebook.com/" target="_blank">Facebook</a>
+  <a href="https://www.tiktok.com/" target="_blank">TikTok</a>
+  <a href="https://www.instagram.com/" target="_blank">Instagram</a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+<div class="container foot">
+<span>© <span id="year"></span> HASTA PRODUCTION. Tous droits réservés.</span>
+<span>La passion de la créativité.</span>
+</div>
+  <div class="share-site">
+  <button onclick="shareSite()">
+    📤 Partager notre site
+  </button>
+  </div>
+  <div class="footer-legal">
+  <a href="confidentialite.html">
+    Politique de confidentialité
+  </a>
+  </div>
+</footer>
+
+<script>
+
+/* MENU MOBILE */
+
+const menuButton = document.getElementById('menubtn');
+const navLinks = document.getElementById('navlinks');
+
+menuButton.addEventListener('click', () => {
+navLinks.classList.toggle('open');
+});
+
+navLinks.querySelectorAll('a').forEach(link => {
+link.addEventListener('click', () => {
+navLinks.classList.remove('open');
+});
+});
+
+/* ANNEE AUTOMATIQUE */
+
+document.getElementById('year').textContent = new Date().getFullYear();
+
+/* VISIONNEUSE PLEIN ECRAN */
+
+const lightbox = document.getElementById('lightbox');
+const lightboxImage = document.getElementById('lightboxImage');
+const closeButton = document.getElementById('lightboxClose');
+
+let previousFocus = null;
+
+/* Ouvrir une image */
+
+function openLightbox(image) {
+previousFocus = document.activeElement;
+lightboxImage.src = image.src;
+lightboxImage.alt = image.alt;
+lightbox.classList.add('active');
+document.body.style.overflow = 'hidden';
+closeButton.focus();
+}
+
+/* Fermer la visionneuse */
+
+function closeLightbox() {
+lightbox.classList.remove('active');
+lightboxImage.src = '';
+document.body.style.overflow = '';
+
+if(previousFocus) {
+previousFocus.focus();
+}
+}
+
+/* Clic sur les réalisations */
+
+document.querySelectorAll('.work').forEach(work => {
+
+const image = work.querySelector('img');
+
+work.addEventListener('click', () => {
+openLightbox(image);
+});
+
+/* Fonctionnement avec le clavier */
+
+work.addEventListener('keydown', event => {
+if(event.key === 'Enter' || event.key === ' ') {
+event.preventDefault();
+openLightbox(image);
+}
+});
+
+});
+
+/* Bouton de fermeture */
+
+closeButton.addEventListener('click', closeLightbox);
+
+/* Fermer en cliquant sur le fond noir */
+
+lightbox.addEventListener('click', event => {
+if(event.target === lightbox) {
+closeLightbox();
+}
+});
+
+/* Fermer avec la touche Echap */
+
+document.addEventListener('keydown', event => {
+if(event.key === 'Escape' && lightbox.classList.contains('active')) {
+closeLightbox();
+}
+});
+  function shareSite() {
+  if (navigator.share) {
+    navigator.share({
+      title: "HASTA PRODUCTION",
+      text: "Découvrez HASTA PRODUCTION : La passion de la créativité !",
+      url: window.location.href
+    });
+  } else {
+    navigator.clipboard.writeText(window.location.href);
+    alert("Lien du site copié !");
+  }
+  }
+
+document.getElementById("orderForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const nom = document.getElementById("nom").value.trim();
+  const service = document.getElementById("service").value;
+  const description = document.getElementById("description").value.trim();
+
+  const message =
+    "Bonjour HASTA PRODUCTION !%0A%0A" +
+    "Je souhaite passer une commande.%0A%0A" +
+    "Nom : " + encodeURIComponent(nom) + "%0A" +
+    "Service : " + encodeURIComponent(service) + "%0A" +
+    "Projet : " + encodeURIComponent(description);
+
+  const url = "https://wa.me/22375962865?text=" + message;
+
+  window.open(url, "_blank");
+});
+  
+</script>
+  <a href="https://wa.me/22375962865?text=Bonjour%20HASTA%20PRODUCTION%2C%20je%20souhaite%20avoir%20des%20informations."
+   class="whatsapp-float"
+   target="_blank"
+   rel="noopener"
+   aria-label="Contacter HASTA PRODUCTION sur WhatsApp">
+  <span>WhatsApp</span>
+  <strong>✆</strong>
+  </a>
+<button id="backToTop" title="Retour en haut" aria-label="Retour en haut">
+  ↑
+</button>
+  <script>
+    if ('serviceWorker' in navigator) { window.addEventListener('load', () => navigator.serviceWorker.register('./service-worker.js').catch(console.error)); }
+  </script>
+</body>
+  </html>
+  
