@@ -4,7 +4,7 @@ import {
   signInWithEmailAndPassword, signOut, updateProfile
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 import {
-  getFirestore, doc, setDoc, getDoc, collection, query, where, getDocs
+  getFirestore, doc, setDoc, getDoc, collection, query, where, getDocs, addDoc
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
 const firebaseConfig = {
@@ -139,3 +139,56 @@ $("clientLogout").addEventListener("click", async () => {
     message("Impossible de vous déconnecter. Réessayez.", "error");
   }
 });
+
+
+/* ENREGISTREMENT DES COMMANDES CLIENT */
+const orderForm = $("orderForm");
+if (orderForm) {
+  orderForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const user = auth.currentUser;
+    if (!user) {
+      alert("Connectez-vous à votre espace client avant d'enregistrer une commande.");
+      $("espace-client")?.scrollIntoView({ behavior: "smooth" });
+      setMode(false);
+      return;
+    }
+
+    const name = $("nom").value.trim();
+    const service = $("service").value;
+    const description = $("description").value.trim();
+    const submit = orderForm.querySelector('button[type="submit"]');
+    const originalText = submit.textContent;
+    submit.disabled = true;
+    submit.textContent = "Enregistrement…";
+
+    const whatsappText =
+      "Bonjour HASTA PRODUCTION !\\n\\n" +
+      "Je souhaite passer une commande.\\n\\n" +
+      "Nom : " + name + "\\n" +
+      "Service : " + service + "\\n" +
+      "Projet : " + description;
+    const whatsappUrl = "https://wa.me/22375962865?text=" + encodeURIComponent(whatsappText);
+
+    try {
+      await addDoc(collection(db, "orders"), {
+        userId: user.uid,
+        customerName: name,
+        customerEmail: user.email || "",
+        service,
+        description,
+        status: "Reçue",
+        createdAt: new Date().toISOString()
+      });
+      await showAccount(user);
+      alert("Votre commande a été enregistrée dans votre espace client. WhatsApp va s'ouvrir pour nous transmettre votre demande.");
+      window.location.href = whatsappUrl;
+    } catch (error) {
+      console.error("Enregistrement de commande :", error);
+      alert("La commande n'a pas pu être enregistrée. Vérifiez votre connexion et réessayez. Votre demande n'a pas été envoyée.");
+    } finally {
+      submit.disabled = false;
+      submit.textContent = originalText;
+    }
+  });
+}
