@@ -1,0 +1,20 @@
+{
+  "name": "HASTA PRODUCTION",
+  "short_name": "HASTA PRO",
+  "description": "La passion de la créativité.",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#090b0d",
+  "theme_color": "#090b0d",
+  "icons": [
+    {
+      "src": "https://hastaproduction.github.io/Hasta-pro/images/logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
