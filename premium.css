@@ -259,3 +259,47 @@ section:not(.about):not(.cta){
 @media(max-width:760px){
   body{background-attachment:scroll}
 }
+
+
+/* Particules lumineuses flottantes — ambiance HASTA */
+body{position:relative;isolation:isolate}
+body::before,body::after{
+  content:"";
+  position:fixed;
+  inset:-18%;
+  z-index:0;
+  pointer-events:none;
+  background-repeat:repeat;
+  will-change:transform,opacity;
+}
+body::before{
+  opacity:.34;
+  background-image:
+    radial-gradient(circle,rgba(83,255,151,.9) 0 1px,transparent 1.8px),
+    radial-gradient(circle,rgba(83,255,151,.55) 0 1.4px,transparent 2.2px);
+  background-size:113px 137px,191px 173px;
+  background-position:12px 24px,65px 81px;
+  animation:hpParticlesFloat 32s linear infinite;
+}
+body::after{
+  opacity:.22;
+  background-image:
+    radial-gradient(circle,rgba(255,72,82,.85) 0 1px,transparent 1.9px),
+    radial-gradient(circle,rgba(255,255,255,.7) 0 .8px,transparent 1.7px);
+  background-size:157px 181px,223px 197px;
+  background-position:37px 51px,109px 17px;
+  animation:hpParticlesDrift 43s linear infinite;
+}
+@keyframes hpParticlesFloat{
+  0%{transform:translate3d(0,0,0)}
+  50%{transform:translate3d(2.5%,-2%,0)}
+  100%{transform:translate3d(0,0,0)}
+}
+@keyframes hpParticlesDrift{
+  0%{transform:translate3d(0,0,0) rotate(0deg);opacity:.15}
+  50%{transform:translate3d(-2%,2%,0) rotate(2deg);opacity:.28}
+  100%{transform:translate3d(0,0,0) rotate(0deg);opacity:.15}
+}
+@media(prefers-reduced-motion:reduce){
+  body::before,body::after{animation:none}
+}
