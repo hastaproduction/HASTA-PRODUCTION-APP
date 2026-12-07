@@ -820,6 +820,7 @@ HASTA <span>PRODUCTION</span>
 <a href="#realisations">Réalisations</a>
   <a href="#temoignages">Témoignages</a>
   <a href="#videos">Vidéos</a>
+  <a href="#espace-client">Espace client</a>
   <a href="#commande">Commander</a>
   <a href="#faq">FAQ</a>
 <a href="#contact">Contact</a>
@@ -1100,6 +1101,50 @@ HASTA <span>PRODUCTION</span>
 </div>
 </section>
   
+<section id="espace-client" class="client-section">
+  <div class="section-title">
+    <div class="eyebrow">Espace personnel</div>
+    <h2>Votre espace client</h2>
+    <p>Créez votre compte pour retrouver votre profil et suivre vos projets HASTA PRODUCTION.</p>
+  </div>
+  <div class="client-panel" id="clientPanel">
+    <div id="clientAuthView">
+      <div class="client-tabs" role="tablist" aria-label="Accès client">
+        <button type="button" class="client-tab active" id="clientLoginTab">Se connecter</button>
+        <button type="button" class="client-tab" id="clientRegisterTab">Créer un compte</button>
+      </div>
+      <form id="clientAuthForm">
+        <div id="clientNameField" hidden>
+          <label for="clientName">Votre nom complet</label>
+          <input id="clientName" type="text" autocomplete="name" placeholder="Ex. : Amadou Traoré">
+        </div>
+        <label for="clientEmail">Adresse e-mail</label>
+        <input id="clientEmail" type="email" autocomplete="email" placeholder="nom@exemple.com" required>
+        <label for="clientPassword">Mot de passe</label>
+        <input id="clientPassword" type="password" autocomplete="current-password" minlength="6" placeholder="Au moins 6 caractères" required>
+        <button class="btn client-submit" id="clientSubmit" type="submit">Se connecter</button>
+      </form>
+      <p class="client-feedback" id="clientFeedback" role="status" aria-live="polite">Connectez-vous pour accéder à votre espace personnel.</p>
+    </div>
+    <div id="clientAccountView" hidden>
+      <div class="client-account-head">
+        <div class="client-avatar" aria-hidden="true">HP</div>
+        <div><span class="client-kicker">Bienvenue dans votre espace</span><h3 id="clientWelcome">Client HASTA</h3><p id="clientAccountEmail"></p></div>
+      </div>
+      <div class="client-info-grid">
+        <div><span>Profil</span><strong id="clientProfileName">—</strong></div>
+        <div><span>Commandes enregistrées</span><strong id="clientOrderCount">0</strong></div>
+      </div>
+      <div class="client-orders">
+        <h3>Mes commandes</h3>
+        <p id="clientOrdersMessage">Votre historique de commandes apparaîtra ici.</p>
+        <ul id="clientOrdersList"></ul>
+      </div>
+      <button type="button" class="client-logout" id="clientLogout">Se déconnecter</button>
+    </div>
+  </div>
+</section>
+
 <section id="commande">
   <div class="section-title">
     <h2>Passer une commande</h2>
@@ -1438,6 +1483,7 @@ document.getElementById("orderForm").addEventListener("submit", function(e) {
 </script>
 
   <script src="premium.js?v=2" defer></script>
+  <script type="module" src="client-space.js?v=1"></script>
 </body>
   </html>
   
