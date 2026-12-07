@@ -955,42 +955,53 @@ HASTA <span>PRODUCTION</span>
 <div class="section-head">
 <div class="eyebrow">Notre univers créatif</div>
 <h2>Nos réalisations</h2>
-<p>Un aperçu des domaines dans lesquels nous donnons vie aux idées. Appuie sur une image pour la visionner en plein écran.</p>
+<p>Explorez nos créations par univers et ouvrez chaque réalisation pour la découvrir en grand format.</p>
 </div>
 
-<div class="portfolio">
+<div class="portfolio-filters" role="group" aria-label="Filtrer les réalisations">
+  <button class="portfolio-filter active" type="button" data-filter="all" aria-pressed="true">Tout voir</button>
+  <button class="portfolio-filter" type="button" data-filter="musique" aria-pressed="false">Musique</button>
+  <button class="portfolio-filter" type="button" data-filter="design" aria-pressed="false">Design</button>
+  <button class="portfolio-filter" type="button" data-filter="video" aria-pressed="false">Vidéo</button>
+  <button class="portfolio-filter" type="button" data-filter="branding" aria-pressed="false">Identité</button>
+  <button class="portfolio-filter" type="button" data-filter="web" aria-pressed="false">Web</button>
+  <button class="portfolio-filter" type="button" data-filter="ia" aria-pressed="false">Créations IA</button>
+</div>
+<p class="portfolio-count" id="portfolioCount" aria-live="polite">6 réalisations</p>
 
-<div class="work" role="button" tabindex="0" aria-label="Voir les chansons sur mesure en plein écran">
+<div class="portfolio" id="portfolioGrid">
+
+<div class="work" data-category="musique" role="button" tabindex="0" aria-label="Voir les chansons sur mesure en plein écran">
 <img src="https://hastaproduction.github.io/Hasta-pro/images/realisation-musique.jpg" alt="Chansons personnalisées">
 <small>Musique</small>
 <h3>Chansons sur mesure</h3>
 </div>
 
-<div class="work" role="button" tabindex="0" aria-label="Voir les affiches et flyers en plein écran">
+<div class="work" data-category="design" role="button" tabindex="0" aria-label="Voir les affiches et flyers en plein écran">
 <img src="https://hastaproduction.github.io/Hasta-pro/images/realisation-design.jpg" alt="Affiches et flyers">
 <small>Communication</small>
 <h3>Affiches & flyers</h3>
 </div>
 
-<div class="work" role="button" tabindex="0" aria-label="Voir les vidéos publicitaires en plein écran">
+<div class="work" data-category="video" role="button" tabindex="0" aria-label="Voir les vidéos publicitaires en plein écran">
 <img src="https://hastaproduction.github.io/Hasta-pro/images/realisation-video.jpg" alt="Vidéos publicitaires">
 <small>Vidéo</small>
 <h3>Publicité & montage</h3>
 </div>
 
-<div class="work" role="button" tabindex="0" aria-label="Voir les créations de logos en plein écran">
+<div class="work" data-category="branding" role="button" tabindex="0" aria-label="Voir les créations de logos en plein écran">
 <img src="https://hastaproduction.github.io/Hasta-pro/images/realisation-logo.jpg" alt="Création de logos">
 <small>Identité</small>
 <h3>Logos & branding</h3>
 </div>
 
-<div class="work" role="button" tabindex="0" aria-label="Voir les sites web en plein écran">
+<div class="work" data-category="web" role="button" tabindex="0" aria-label="Voir les sites web en plein écran">
 <img src="https://hastaproduction.github.io/Hasta-pro/images/realisation-site.jpg" alt="Création de sites web">
 <small>Digital</small>
 <h3>Sites web</h3>
 </div>
 
-<div class="work" role="button" tabindex="0" aria-label="Voir les créations IA en plein écran">
+<div class="work" data-category="ia" role="button" tabindex="0" aria-label="Voir les créations IA en plein écran">
 <img src="https://hastaproduction.github.io/Hasta-pro/images/realisation-ia.jpg" alt="Créations par intelligence artificielle">
 <small>Innovation</small>
 <h3>Créations IA</h3>
@@ -1005,8 +1016,12 @@ HASTA <span>PRODUCTION</span>
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Visionneuse de réalisations">
 
 <button class="lightbox-close" id="lightboxClose" aria-label="Fermer la visionneuse">&times;</button>
-
-<img id="lightboxImage" src="" alt="Réalisation HASTA PRODUCTION">
+<button class="lightbox-nav lightbox-prev" id="lightboxPrev" type="button" aria-label="Réalisation précédente">‹</button>
+<div class="lightbox-content">
+  <img id="lightboxImage" src="" alt="Réalisation HASTA PRODUCTION">
+  <p class="lightbox-caption" id="lightboxCaption"></p>
+</div>
+<button class="lightbox-nav lightbox-next" id="lightboxNext" type="button" aria-label="Réalisation suivante">›</button>
 
 </div>
   
@@ -1245,77 +1260,93 @@ navLinks.classList.remove('open');
 
 document.getElementById('year').textContent = new Date().getFullYear();
 
-/* VISIONNEUSE PLEIN ECRAN */
+/* PORTFOLIO : FILTRES PAR CATEGORIE */
+const portfolioCards = Array.from(document.querySelectorAll('.work'));
+const filterButtons = document.querySelectorAll('.portfolio-filter');
+const portfolioCount = document.getElementById('portfolioCount');
 
+filterButtons.forEach(button => {
+  button.addEventListener('click', () => {
+    const filter = button.dataset.filter;
+    let visible = 0;
+    portfolioCards.forEach(card => {
+      const show = filter === 'all' || card.dataset.category === filter;
+      card.hidden = !show;
+      if (show) visible++;
+    });
+    filterButtons.forEach(item => {
+      const active = item === button;
+      item.classList.toggle('active', active);
+      item.setAttribute('aria-pressed', String(active));
+    });
+    portfolioCount.textContent = visible + (visible > 1 ? ' réalisations' : ' réalisation');
+  });
+});
+
+/* VISIONNEUSE PLEIN ECRAN AVEC NAVIGATION */
 const lightbox = document.getElementById('lightbox');
 const lightboxImage = document.getElementById('lightboxImage');
+const lightboxCaption = document.getElementById('lightboxCaption');
 const closeButton = document.getElementById('lightboxClose');
-
+const previousButton = document.getElementById('lightboxPrev');
+const nextButton = document.getElementById('lightboxNext');
 let previousFocus = null;
+let currentWorks = [];
+let currentIndex = 0;
 
-/* Ouvrir une image */
-
-function openLightbox(image) {
-previousFocus = document.activeElement;
-lightboxImage.src = image.src;
-lightboxImage.alt = image.alt;
-lightbox.classList.add('active');
-document.body.style.overflow = 'hidden';
-closeButton.focus();
+function showLightboxItem(index) {
+  if (!currentWorks.length) return;
+  currentIndex = (index + currentWorks.length) % currentWorks.length;
+  const card = currentWorks[currentIndex];
+  const image = card.querySelector('img');
+  lightboxImage.src = image.src;
+  lightboxImage.alt = image.alt;
+  lightboxCaption.textContent = card.querySelector('h3')?.textContent || image.alt;
+  previousButton.disabled = currentWorks.length < 2;
+  nextButton.disabled = currentWorks.length < 2;
 }
 
-/* Fermer la visionneuse */
+function openLightbox(card) {
+  previousFocus = document.activeElement;
+  currentWorks = portfolioCards.filter(item => !item.hidden);
+  currentIndex = currentWorks.indexOf(card);
+  showLightboxItem(currentIndex);
+  lightbox.classList.add('active');
+  document.body.style.overflow = 'hidden';
+  closeButton.focus();
+}
 
 function closeLightbox() {
-lightbox.classList.remove('active');
-lightboxImage.src = '';
-document.body.style.overflow = '';
-
-if(previousFocus) {
-previousFocus.focus();
-}
+  lightbox.classList.remove('active');
+  lightboxImage.src = '';
+  lightboxCaption.textContent = '';
+  document.body.style.overflow = '';
+  if (previousFocus) previousFocus.focus();
 }
 
-/* Clic sur les réalisations */
-
-document.querySelectorAll('.work').forEach(work => {
-
-const image = work.querySelector('img');
-
-work.addEventListener('click', () => {
-openLightbox(image);
+portfolioCards.forEach(card => {
+  card.addEventListener('click', () => openLightbox(card));
+  card.addEventListener('keydown', event => {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      openLightbox(card);
+    }
+  });
 });
 
-/* Fonctionnement avec le clavier */
-
-work.addEventListener('keydown', event => {
-if(event.key === 'Enter' || event.key === ' ') {
-event.preventDefault();
-openLightbox(image);
-}
-});
-
-});
-
-/* Bouton de fermeture */
-
+previousButton.addEventListener('click', () => showLightboxItem(currentIndex - 1));
+nextButton.addEventListener('click', () => showLightboxItem(currentIndex + 1));
 closeButton.addEventListener('click', closeLightbox);
-
-/* Fermer en cliquant sur le fond noir */
-
 lightbox.addEventListener('click', event => {
-if(event.target === lightbox) {
-closeLightbox();
-}
+  if (event.target === lightbox) closeLightbox();
 });
-
-/* Fermer avec la touche Echap */
-
 document.addEventListener('keydown', event => {
-if(event.key === 'Escape' && lightbox.classList.contains('active')) {
-closeLightbox();
-}
+  if (!lightbox.classList.contains('active')) return;
+  if (event.key === 'Escape') closeLightbox();
+  if (event.key === 'ArrowLeft') showLightboxItem(currentIndex - 1);
+  if (event.key === 'ArrowRight') showLightboxItem(currentIndex + 1);
 });
+
   function shareSite() {
   if (navigator.share) {
     navigator.share({
