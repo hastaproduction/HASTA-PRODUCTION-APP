@@ -1,12 +1,16 @@
-/* HASTA PRODUCTION — lancement premium */
+/* HASTA PRODUCTION — lancement rapide et léger */
 (() => {
   const splash = document.getElementById("hpSplash");
   if (!splash) return;
-  const hide = () => splash.classList.add("is-hidden");
-  if (document.readyState === "complete") {
-    window.setTimeout(hide, 1100);
-  } else {
-    window.addEventListener("load", () => window.setTimeout(hide, 650), {once:true});
-  }
-  window.setTimeout(hide, 2600);
+
+  let hidden = false;
+  const hide = () => {
+    if (hidden) return;
+    hidden = true;
+    splash.classList.add("is-hidden");
+  };
+
+  // Ne pas attendre le chargement de toutes les images ou de la vidéo.
+  window.setTimeout(hide, 1100);
+  window.addEventListener("load", () => window.setTimeout(hide, 350), { once: true });
 })();
