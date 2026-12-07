@@ -115,11 +115,79 @@ async function showAccount(user) {
         $("clientOrdersList").appendChild(li);
       });
     }
+    await loadClientNotifications(user);
     if ((user.email || "").toLowerCase() === ADMIN_EMAIL) await showAdminDashboard(user);
   } catch (error) {
     $("clientOrderCount").textContent = "—";
     $("clientOrdersMessage").textContent = "Historique indisponible pour le moment. Vérifiez les règles de sécurité Firestore.";
     console.error("Chargement espace client :", error);
+  }
+}
+
+
+/* CENTRE DE NOTIFICATIONS CLIENT */
+async function loadClientNotifications(user) {
+  let panel = $("clientNotifications");
+  if (!panel) {
+    panel = document.createElement("section");
+    panel.id = "clientNotifications";
+    panel.className = "client-notifications";
+    panel.innerHTML = '<div class="notification-heading"><div><span class="client-kicker">Restez informé</span><h3>Mes notifications</h3></div><span id="notificationUnread" class="notification-count">0 nouvelle</span></div><p id="notificationMessage" class="notification-message">Chargement des notifications…</p><ul id="notificationList" class="notification-list"></ul>';
+    const ordersPanel = document.querySelector(".client-orders");
+    if (ordersPanel) ordersPanel.after(panel);
+  }
+  const list = $("notificationList");
+  const messageBox = $("notificationMessage");
+  const unreadBadge = $("notificationUnread");
+  if (!list || !messageBox || !unreadBadge) return;
+  list.replaceChildren();
+  messageBox.textContent = "Chargement des notifications…";
+  try {
+    const notificationsQuery = query(collection(db, "notifications"), where("userId", "==", user.uid));
+    const snapshot = await getDocs(notificationsQuery);
+    const notifications = snapshot.docs.map(item => ({ id: item.id, data: item.data() }));
+    notifications.sort((a, b) => String(b.data.createdAt || "").localeCompare(String(a.data.createdAt || "")));
+    const unread = notifications.filter(item => item.data.read !== true).length;
+    unreadBadge.textContent = unread + (unread > 1 ? " nouvelles" : " nouvelle");
+    if (!notifications.length) {
+      messageBox.textContent = "Vous n'avez pas encore de notification.";
+      return;
+    }
+    messageBox.textContent = "Les mises à jour de vos commandes apparaîtront ici.";
+    notifications.forEach(({ id, data }) => {
+      const item = document.createElement("li");
+      item.className = "notification-item" + (data.read === true ? " is-read" : " is-unread");
+      const heading = document.createElement("strong");
+      heading.textContent = (data.read === true ? "Mise à jour" : "Nouvelle mise à jour") + " — " + (data.service || "Votre commande");
+      const body = document.createElement("p");
+      body.textContent = data.message || ("Le statut de votre commande est maintenant : " + (data.status || "mis à jour") + ".");
+      const date = document.createElement("small");
+      date.textContent = data.createdAt ? new Date(data.createdAt).toLocaleString("fr-FR") : "";
+      item.append(heading, body, date);
+      if (data.read !== true) {
+        const readButton = document.createElement("button");
+        readButton.type = "button";
+        readButton.className = "notification-read";
+        readButton.textContent = "Marquer comme lue";
+        readButton.addEventListener("click", async () => {
+          readButton.disabled = true;
+          try {
+            await updateDoc(doc(db, "notifications", id), { read: true });
+            await loadClientNotifications(user);
+          } catch (error) {
+            console.error("Lecture notification :", error);
+            readButton.disabled = false;
+            readButton.textContent = "Réessayer";
+          }
+        });
+        item.appendChild(readButton);
+      }
+      list.appendChild(item);
+    });
+  } catch (error) {
+    console.error("Chargement des notifications :", error);
+    messageBox.textContent = "Notifications indisponibles. Vérifiez les règles de sécurité Firestore.";
+    unreadBadge.textContent = "—";
   }
 }
 
@@ -216,8 +284,31 @@ async function showAdminDashboard(user) {
         save.disabled = true;
         save.textContent = "Mise à jour…";
         try {
-          await updateDoc(doc(db, "orders", id), { status: select.value });
-          feedbackBox.textContent = "Statut mis à jour avec succès.";
+          const previousStatus = data.status || "Reçue";
+          const newStatus = select.value;
+          await updateDoc(doc(db, "orders", id), { status: newStatus });
+          if (newStatus !== previousStatus && data.userId) {
+            const statusMessages = {
+              "Reçue": "Votre commande a bien été reçue par HASTA PRODUCTION.",
+              "En cours": "Bonne nouvelle ! Le travail sur votre commande a commencé.",
+              "Terminée": "Votre commande est terminée. Merci d'avoir choisi HASTA PRODUCTION !",
+              "Annulée": "Le statut de votre commande a été changé en annulée. Contactez-nous si besoin."
+            };
+            await addDoc(collection(db, "notifications"), {
+              userId: data.userId,
+              orderId: id,
+              service: data.service || "Votre commande",
+              status: newStatus,
+              message: statusMessages[newStatus] || ("Le statut de votre commande est : " + newStatus + "."),
+              read: false,
+              createdAt: new Date().toISOString()
+            });
+            data.status = newStatus;
+            feedbackBox.textContent = "Statut mis à jour et notification envoyée au client.";
+          } else {
+            data.status = newStatus;
+            feedbackBox.textContent = "Statut mis à jour avec succès.";
+          }
           feedbackBox.className = "admin-feedback success";
           save.textContent = "Enregistré ✓";
         } catch (error) {
