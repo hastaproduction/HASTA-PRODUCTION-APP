@@ -318,3 +318,21 @@ body::after{
 @keyframes hpSplashOrbit{from{transform:translate(-50%,-50%) rotate(0deg)}to{transform:translate(-50%,-50%) rotate(360deg)}}
 @media(max-width:760px){.hp-splash:before{width:190px;height:190px}.hp-splash:after{width:240px;height:240px}.hp-splash-mark{width:100px;height:100px}}
 @media(prefers-reduced-motion:reduce){.hp-splash:before,.hp-splash:after,.hp-splash-mark{animation:none}}
+
+
+/* Agrandissement du deuxième logo — section À propos */
+.about-art img{
+  width:min(330px,92%)!important;
+  height:250px!important;
+  max-width:100%;
+  filter:drop-shadow(0 0 22px rgba(53,232,117,.35));
+  transform:scale(1.04);
+  transition:transform .35s ease,filter .35s ease;
+}
+.about-art img:hover{
+  transform:scale(1.1);
+  filter:drop-shadow(0 0 30px rgba(53,232,117,.5));
+}
+@media(max-width:760px){
+  .about-art img{width:min(280px,90%)!important;height:220px!important}
+}
