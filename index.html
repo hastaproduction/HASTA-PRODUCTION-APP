@@ -791,13 +791,14 @@ header{background:rgba(7,11,9,.94)}
 </script>
   
   <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preconnect" href="https://hastaproduction.github.io" crossorigin>
   <link rel="stylesheet" href="premium.css?v=16">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
 </head>
 
 <body>
-<div class="hp-splash" id="hpSplash" aria-label="HASTA PRODUCTION démarre"><div class="hp-splash-inner"><img class="hp-splash-mark" src="https://hastaproduction.github.io/Hasta-pro/images/logo.png" alt="Logo HASTA PRODUCTION"><div class="hp-splash-name">HASTA <span>PRODUCTION</span></div><div class="hp-splash-tag">LA PASSION DE LA CRÉATIVITÉ</div><div class="hp-loader"></div></div></div>
+<div class="hp-splash" id="hpSplash" aria-label="HASTA PRODUCTION démarre"><div class="hp-splash-inner"><img class="hp-splash-mark" fetchpriority="high" decoding="async" src="https://hastaproduction.github.io/Hasta-pro/images/logo.png" alt="Logo HASTA PRODUCTION"><div class="hp-splash-name">HASTA <span>PRODUCTION</span></div><div class="hp-splash-tag">LA PASSION DE LA CRÉATIVITÉ</div><div class="hp-loader"></div></div></div>
 
 <div class="topline"></div>
 
@@ -805,7 +806,7 @@ header{background:rgba(7,11,9,.94)}
 <div class="container nav">
 
 <a class="brand" href="#accueil">
-<img class="brand-image" src="https://hastaproduction.github.io/Hasta-pro/images/logo.png" alt="Logo HASTA PRODUCTION">
+<img class="brand-image" decoding="async" src="https://hastaproduction.github.io/Hasta-pro/images/logo.png" alt="Logo HASTA PRODUCTION">
 <span class="brand-copy">
 HASTA <span>PRODUCTION</span>
 <small>LA PASSION DE LA CRÉATIVITÉ</small>
@@ -923,7 +924,7 @@ HASTA <span>PRODUCTION</span>
 
 <div class="about-art">
 <div>
-<img src="https://hastaproduction.github.io/Hasta-pro/images/logo.png" alt="Logo officiel HASTA PRODUCTION" style="width:min(230px,75%);height:180px;object-fit:contain;margin:0 auto 12px;display:block">
+<img loading="lazy" decoding="async" src="https://hastaproduction.github.io/Hasta-pro/images/logo.png" alt="Logo officiel HASTA PRODUCTION" style="width:min(230px,75%);height:180px;object-fit:contain;margin:0 auto 12px;display:block">
 <div class="eyebrow">HASTA PRODUCTION</div>
 <p style="color:#c1cbc4;margin-bottom:0">La passion de la créativité.</p>
 </div>
@@ -972,37 +973,37 @@ HASTA <span>PRODUCTION</span>
 <div class="portfolio" id="portfolioGrid">
 
 <div class="work" data-category="musique" role="button" tabindex="0" aria-label="Voir les chansons sur mesure en plein écran">
-<img src="https://hastaproduction.github.io/Hasta-pro/images/realisation-musique.jpg" alt="Chansons personnalisées">
+<img loading="lazy" decoding="async" src="https://hastaproduction.github.io/Hasta-pro/images/realisation-musique.jpg" alt="Chansons personnalisées">
 <small>Musique</small>
 <h3>Chansons sur mesure</h3>
 </div>
 
 <div class="work" data-category="design" role="button" tabindex="0" aria-label="Voir les affiches et flyers en plein écran">
-<img src="https://hastaproduction.github.io/Hasta-pro/images/realisation-design.jpg" alt="Affiches et flyers">
+<img loading="lazy" decoding="async" src="https://hastaproduction.github.io/Hasta-pro/images/realisation-design.jpg" alt="Affiches et flyers">
 <small>Communication</small>
 <h3>Affiches & flyers</h3>
 </div>
 
 <div class="work" data-category="video" role="button" tabindex="0" aria-label="Voir les vidéos publicitaires en plein écran">
-<img src="https://hastaproduction.github.io/Hasta-pro/images/realisation-video.jpg" alt="Vidéos publicitaires">
+<img loading="lazy" decoding="async" src="https://hastaproduction.github.io/Hasta-pro/images/realisation-video.jpg" alt="Vidéos publicitaires">
 <small>Vidéo</small>
 <h3>Publicité & montage</h3>
 </div>
 
 <div class="work" data-category="branding" role="button" tabindex="0" aria-label="Voir les créations de logos en plein écran">
-<img src="https://hastaproduction.github.io/Hasta-pro/images/realisation-logo.jpg" alt="Création de logos">
+<img loading="lazy" decoding="async" src="https://hastaproduction.github.io/Hasta-pro/images/realisation-logo.jpg" alt="Création de logos">
 <small>Identité</small>
 <h3>Logos & branding</h3>
 </div>
 
 <div class="work" data-category="web" role="button" tabindex="0" aria-label="Voir les sites web en plein écran">
-<img src="https://hastaproduction.github.io/Hasta-pro/images/realisation-site.jpg" alt="Création de sites web">
+<img loading="lazy" decoding="async" src="https://hastaproduction.github.io/Hasta-pro/images/realisation-site.jpg" alt="Création de sites web">
 <small>Digital</small>
 <h3>Sites web</h3>
 </div>
 
 <div class="work" data-category="ia" role="button" tabindex="0" aria-label="Voir les créations IA en plein écran">
-<img src="https://hastaproduction.github.io/Hasta-pro/images/realisation-ia.jpg" alt="Créations par intelligence artificielle">
+<img loading="lazy" decoding="async" src="https://hastaproduction.github.io/Hasta-pro/images/realisation-ia.jpg" alt="Créations par intelligence artificielle">
 <small>Innovation</small>
 <h3>Créations IA</h3>
 </div>
@@ -1076,7 +1077,7 @@ HASTA <span>PRODUCTION</span>
 
   <div class="video-grid">
     <div class="video-card">
-      <video controls poster="images/realisation-video.jpg">
+      <video controls preload="none" loading="lazy" poster="images/realisation-video.jpg">
         <source src="https://hastaproduction.github.io/Hasta-pro/images/video1.mp4" type="video/mp4">
         Votre navigateur ne supporte pas la lecture vidéo.
       </video>
