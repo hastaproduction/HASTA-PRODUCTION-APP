@@ -441,3 +441,46 @@ img,video,iframe,svg{
 @supports not (overflow:clip){
   html,body{overflow-x:hidden!important}
 }
+
+
+/* FIX DEFINITIF — empêcher la page de dépasser la largeur de l'écran */
+html,body{
+  width:100%!important;
+  max-width:100%!important;
+  overflow-x:hidden!important;
+}
+body{
+  position:relative;
+  margin:0!important;
+}
+main,header,footer,section,nav,.container,.hero,.hero-content{
+  max-width:100%;
+  min-width:0;
+}
+.container{
+  width:min(1120px,91%);
+  margin-left:auto;
+  margin-right:auto;
+}
+img,video,iframe,canvas,svg{
+  max-width:100%!important;
+}
+@media(max-width:760px){
+  html,body{
+    overflow-x:hidden!important;
+    overscroll-behavior-x:none;
+  }
+  .container{
+    width:calc(100% - 32px)!important;
+    max-width:100%!important;
+  }
+  .hero,.section,.about,.cta,main>section{
+    width:100%;
+    max-width:100%;
+    overflow-x:clip;
+  }
+  .hero-content,.section-head,.grid,.services-grid,.portfolio-grid{
+    min-width:0;
+    max-width:100%;
+  }
+}
