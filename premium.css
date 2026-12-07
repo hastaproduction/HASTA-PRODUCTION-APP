@@ -336,3 +336,18 @@ body::after{
 @media(max-width:760px){
   .about-art img{width:min(280px,90%)!important;height:220px!important}
 }
+
+
+/* Retour à l'ancien arrière-plan — conservation des particules lumineuses */
+html{background:#090b0d!important}
+body{
+  background:#090b0d!important;
+  background-image:none!important;
+  background-attachment:initial!important;
+}
+.hero{
+  background:
+    radial-gradient(ellipse at 78% 28%,#173321 0,transparent 37%),
+    radial-gradient(ellipse at 5% 90%,#341818 0,transparent 30%),
+    linear-gradient(135deg,#0a0e0c,#090b0d 60%)!important;
+}
