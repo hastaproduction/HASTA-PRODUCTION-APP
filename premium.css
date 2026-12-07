@@ -234,3 +234,28 @@ footer{background:#060907}
   .links{gap:12px;font-size:.8rem}
   .grid,.portfolio{grid-template-columns:repeat(2,1fr)}
 }
+
+
+/* HASTA PRODUCTION — fond d'ambiance personnalisé */
+html{background:#050907}
+body{
+  background-color:#050907;
+  background-image:
+    radial-gradient(ellipse at 12% 12%,rgba(53,232,117,.16),transparent 34rem),
+    radial-gradient(ellipse at 88% 34%,rgba(210,42,55,.12),transparent 31rem),
+    radial-gradient(ellipse at 52% 90%,rgba(28,112,68,.12),transparent 38rem),
+    repeating-linear-gradient(135deg,rgba(255,255,255,.012) 0,rgba(255,255,255,.012) 1px,transparent 1px,transparent 34px);
+  background-attachment:fixed;
+}
+.hero{
+  background:
+    radial-gradient(ellipse at 78% 28%,rgba(53,232,117,.17),transparent 28rem),
+    radial-gradient(ellipse at 8% 82%,rgba(205,35,52,.13),transparent 25rem),
+    linear-gradient(115deg,rgba(5,9,7,.82),rgba(5,9,7,.55));
+}
+section:not(.about):not(.cta){
+  background-color:transparent;
+}
+@media(max-width:760px){
+  body{background-attachment:scroll}
+}
