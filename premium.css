@@ -1,0 +1,42 @@
+/* HASTA PRODUCTION — expérience ULTRA PREMIUM */
+:root{--hp-green:#35e875;--hp-red:#f04444;--hp-black:#070a08;--hp-glass:rgba(18,25,21,.82)}
+body{background:radial-gradient(ellipse at 50% -20%,#14271b 0,transparent 42%),#090b0d}
+::selection{background:#35e875;color:#06100a}
+.topline{height:3px;background:linear-gradient(90deg,#35e875 0 45%,#111 55%,#f04444 100%)}
+header{box-shadow:0 8px 32px #0005}
+.brand-image{filter:drop-shadow(0 0 12px #35e87555)}
+.hero{min-height:590px;display:flex;align-items:center}
+.hero:before{content:"";position:absolute;width:420px;height:420px;right:-100px;top:10%;border:1px solid #35e87522;border-radius:50%;box-shadow:0 0 0 35px #35e87508,0 0 0 75px #35e87505;pointer-events:none}
+.hero-content{animation:hpRise .85s ease both}
+.eyebrow{display:inline-flex;align-items:center;gap:9px}
+.eyebrow:before{content:"";width:24px;height:2px;background:var(--hp-red);display:inline-block}
+h1 span{text-shadow:0 0 32px #35e87530}
+.btn{box-shadow:0 8px 28px #35e87520}
+.card,.testimonial-card,.contact-panel,.order-form{backdrop-filter:blur(12px);box-shadow:0 18px 50px #0004}
+.card{position:relative;overflow:hidden}
+.card:after{content:"";position:absolute;inset:auto -35px -65px auto;width:130px;height:130px;border:1px solid #35e87520;border-radius:50%;pointer-events:none}
+.card:hover,.testimonial-card:hover{box-shadow:0 20px 55px #0008,0 0 0 1px #35e87530}
+.ico{box-shadow:inset 0 0 20px #35e87512}
+.work{box-shadow:0 15px 35px #0005}
+.work:hover{border-color:#35e875;box-shadow:0 18px 45px #0008,0 0 25px #35e87518}
+.cta{position:relative;overflow:hidden}
+.cta:after{content:"H";position:absolute;right:5%;top:-80px;font-size:330px;line-height:1;font-weight:950;color:#ffffff08;pointer-events:none}
+.order-form{background:linear-gradient(145deg,#171f1a,#101412);border-color:#34483a}
+.order-form input:focus,.order-form select:focus,.order-form textarea:focus{box-shadow:0 0 0 3px #35e87520}
+.app-bottom-nav{border-color:#42614b!important;background:rgba(8,14,10,.94)!important}
+.app-bottom-nav a.active{color:#35e875;text-shadow:0 0 14px #35e87555}
+.whatsapp-float{box-shadow:0 8px 30px #25d36645}
+.hp-splash{position:fixed;inset:0;z-index:20000;display:grid;place-items:center;background:radial-gradient(circle at 50% 42%,#173321 0,#090d0a 48%,#050706 100%);transition:opacity .65s ease,visibility .65s ease}
+.hp-splash.is-hidden{opacity:0;visibility:hidden;pointer-events:none}
+.hp-splash-inner{text-align:center;padding:25px;animation:hpRise .8s ease both}
+.hp-splash-mark{width:104px;height:104px;object-fit:contain;filter:drop-shadow(0 0 24px #35e87555);animation:hpPulse 1.8s ease-in-out infinite}
+.hp-splash-name{font-size:1.35rem;font-weight:950;letter-spacing:2px;margin-top:18px}
+.hp-splash-name span{color:#35e875}
+.hp-splash-tag{font-size:.66rem;letter-spacing:4px;color:#a5b5aa;margin-top:6px}
+.hp-loader{width:125px;height:3px;background:#26352b;margin:25px auto 0;overflow:hidden;border-radius:8px}
+.hp-loader:after{content:"";display:block;width:45%;height:100%;background:#35e875;box-shadow:0 0 12px #35e875;animation:hpLoad 1.2s ease-in-out infinite}
+@keyframes hpRise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes hpPulse{50%{transform:scale(1.06);filter:drop-shadow(0 0 34px #35e87588)}}
+@keyframes hpLoad{from{transform:translateX(-110%)}to{transform:translateX(240%)}}
+@media(max-width:760px){.hero{min-height:auto}.hero:before{width:260px;height:260px;right:-120px;top:8%}.cta:after{font-size:190px;top:-30px}.hp-splash-mark{width:90px;height:90px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
