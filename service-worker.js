@@ -1,4 +1,39 @@
-const CACHE_NAME = "hasta-production-app-v3";
+importScripts("https://www.gstatic.com/firebasejs/13.4.0/firebase-app-compat.js");
+importScripts("https://www.gstatic.com/firebasejs/13.4.0/firebase-messaging-compat.js");
+
+firebase.initializeApp({
+  apiKey: "AIzaSyAuciV82FMNcS8eaTmKoRhW6MaZhbuSeCQ",
+  authDomain: "hasta-production-fe12d.firebaseapp.com",
+  projectId: "hasta-production-fe12d",
+  storageBucket: "hasta-production-fe12d.firebasestorage.app",
+  messagingSenderId: "157338257092",
+  appId: "1:157338257092:web:ea5f605428fa74a5b1ab91"
+});
+
+const firebaseMessaging = firebase.messaging();
+firebaseMessaging.onBackgroundMessage(payload => {
+  const title = payload.notification?.title || "HASTA PRODUCTION";
+  const options = {
+    body: payload.notification?.body || "Une mise à jour de votre commande est disponible.",
+    icon: "https://hastaproduction.github.io/Hasta-pro/images/logo.png",
+    badge: "https://hastaproduction.github.io/Hasta-pro/images/logo.png",
+    data: { url: "./#espace-client" }
+  };
+  self.registration.showNotification(title, options);
+});
+
+self.addEventListener("notificationclick", event => {
+  event.notification.close();
+  const target = new URL(event.notification.data?.url || "./#espace-client", self.location.origin).href;
+  event.waitUntil(self.clients.matchAll({ type: "window", includeUncontrolled: true }).then(windows => {
+    for (const client of windows) {
+      if (client.url.startsWith(self.location.origin) && "focus" in client) return client.focus();
+    }
+    return self.clients.openWindow(target);
+  }));
+});
+
+const CACHE_NAME = "hasta-production-app-v4";
 const APP_SHELL = ["./", "./index.html", "./confidentialite.html", "./manifest.webmanifest"];
 
 self.addEventListener("install", event => {
