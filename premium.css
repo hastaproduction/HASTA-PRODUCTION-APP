@@ -378,3 +378,32 @@ body{
 @media(prefers-reduced-motion:reduce){
   body{animation:none!important}
 }
+
+
+/* HALO NEON ANIME — intensification du fond HASTA */
+body{
+  background-image:
+    radial-gradient(ellipse at 12% 22%,rgba(53,232,117,.28),transparent 38%),
+    radial-gradient(ellipse at 88% 76%,rgba(255,48,72,.23),transparent 40%),
+    radial-gradient(ellipse at 52% 110%,rgba(53,232,117,.16),transparent 44%),
+    radial-gradient(ellipse at 50% 50%,rgba(28,90,52,.16),transparent 65%)!important;
+  animation:hpNeonBackground 17s ease-in-out infinite alternate!important;
+}
+.hero:before{
+  animation:hpNeonHalo 8s ease-in-out infinite alternate;
+}
+@keyframes hpNeonHalo{
+  0%{
+    border-color:rgba(53,232,117,.16);
+    box-shadow:0 0 18px rgba(53,232,117,.08),0 0 0 35px rgba(53,232,117,.035),0 0 0 75px rgba(53,232,117,.02);
+    opacity:.55;
+  }
+  100%{
+    border-color:rgba(53,232,117,.48);
+    box-shadow:0 0 42px rgba(53,232,117,.24),0 0 0 35px rgba(53,232,117,.07),0 0 0 75px rgba(53,232,117,.035);
+    opacity:1;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  body,.hero:before{animation:none!important}
+}
