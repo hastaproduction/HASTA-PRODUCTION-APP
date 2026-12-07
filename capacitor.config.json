@@ -1,0 +1,9 @@
+{
+  "appId": "com.hastaproduction.app",
+  "appName": "HASTA PRODUCTION",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "server": {
+    "androidScheme": "https"
+  }
+}
