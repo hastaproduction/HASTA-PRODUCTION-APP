@@ -351,3 +351,36 @@ body{
     radial-gradient(ellipse at 5% 90%,#341818 0,transparent 30%),
     linear-gradient(135deg,#0a0e0c,#090b0d 60%)!important;
 }
+
+/* Fond néon animé — halos verts et rouges en mouvement lent */
+body{
+  background-color:#090b0d!important;
+  background-image:
+    radial-gradient(ellipse at 15% 25%,rgba(53,232,117,.16),transparent 34%),
+    radial-gradient(ellipse at 85% 72%,rgba(235,45,62,.13),transparent 36%),
+    radial-gradient(ellipse at 52% 110%,rgba(53,232,117,.08),transparent 42%)!important;
+  background-size:180% 180%,180% 180%,160% 160%!important;
+  background-position:0% 20%,100% 80%,50% 100%!important;
+  background-attachment:fixed!important;
+  animation:hpNeonBackground 18s ease-in-out infinite alternate;
+}
+@keyframes hpNeonBackground{
+  0%{
+    background-position:0% 20%,100% 80%,50% 100%;
+    filter:brightness(.96);
+  }
+  50%{
+    background-position:55% 45%,35% 55%,65% 70%;
+    filter:brightness(1.08);
+  }
+  100%{
+    background-position:100% 75%,0% 25%,35% 30%;
+    filter:brightness(1);
+  }
+}
+@media(max-width:760px){
+  body{background-attachment:scroll!important}
+}
+@media(prefers-reduced-motion:reduce){
+  body{animation:none!important}
+}
