@@ -553,3 +553,24 @@ p,h1,h2,h3,a,button,span{
   .nav{gap:8px}
   .links{max-width:100%;min-width:0}
 }
+
+
+/* RETOUR DU LOGO À SA TAILLE INITIALE DANS LA SECTION À PROPOS */
+.about-art img{
+  width:min(230px,75%)!important;
+  height:180px!important;
+  max-width:100%;
+  object-fit:contain;
+  transform:none!important;
+  filter:none!important;
+}
+.about-art img:hover{
+  transform:none!important;
+  filter:none!important;
+}
+@media(max-width:760px){
+  .about-art img{
+    width:min(230px,75%)!important;
+    height:180px!important;
+  }
+}
