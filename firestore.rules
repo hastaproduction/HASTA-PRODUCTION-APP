@@ -16,10 +16,30 @@ service cloud.firestore {
       allow create: if request.auth != null
         && request.resource.data.userId == request.auth.uid;
       allow read: if isAdmin()
-        || (request.auth != null && resource.data.userId == request.auth.uid);
+        || (request.auth != null
+        && resource.data.userId == request.auth.uid);
       allow update: if isAdmin()
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["status"])
-        && request.resource.data.status in ["Reçue", "En cours", "Terminée", "Annulée"];
+        && request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(["status"])
+        && request.resource.data.status
+          in ["Reçue", "En cours", "Terminée", "Annulée"];
+      allow delete: if false;
+    }
+
+    match /notifications/{notificationId} {
+      allow create: if isAdmin()
+        && request.resource.data.userId is string
+        && request.resource.data.orderId is string
+        && request.resource.data.status
+          in ["Reçue", "En cours", "Terminée", "Annulée"]
+        && request.resource.data.read == false;
+      allow read: if request.auth != null
+        && resource.data.userId == request.auth.uid;
+      allow update: if request.auth != null
+        && resource.data.userId == request.auth.uid
+        && request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(["read"])
+        && request.resource.data.read == true;
       allow delete: if false;
     }
   }
