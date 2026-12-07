@@ -790,7 +790,7 @@ header{background:rgba(7,11,9,.94)}
   });
 </script>
   
-  <link rel="manifest" href="manifest.webmanifest">\n  <link rel="stylesheet" href="premium.css?v=6">
+  <link rel="manifest" href="manifest.webmanifest">\n  <link rel="stylesheet" href="premium.css?v=7">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
 </head>
@@ -1385,7 +1385,7 @@ document.getElementById("orderForm").addEventListener("submit", function(e) {
   ↑
 </button>
   <script>
-    if ('serviceWorker' in navigator) { window.addEventListener('load', () => navigator.serviceWorker.register('./service-worker.js').catch(console.error)); }
+    if ('serviceWorker' in navigator) { window.addEventListener('load', () => navigator.serviceWorker.register('./service-worker.js', { updateViaCache: 'none' }).catch(console.error)); }
   </script>
 
 <nav class="app-bottom-nav" aria-label="Navigation rapide de l'application">
