@@ -1,0 +1,67 @@
+name: Build HASTA PRODUCTION APK
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'index.html'
+      - 'confidentialite.html'
+      - 'manifest.webmanifest'
+      - 'service-worker.js'
+      - 'package.json'
+      - 'capacitor.config.json'
+      - '.github/workflows/build-apk.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get source code
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Install Capacitor
+        run: npm install
+
+      - name: Prepare app website files
+        run: |
+          mkdir -p www/images
+          cp index.html www/index.html
+          cp confidentialite.html www/confidentialite.html
+          cp manifest.webmanifest www/manifest.webmanifest
+          cp service-worker.js www/service-worker.js
+          curl -L --fail --silent --show-error 'https://hastaproduction.github.io/Hasta-pro/images/logo.png' -o www/images/logo.png
+
+      - name: Generate Android project
+        run: npx cap add android
+
+      - name: Synchronize Android project
+        run: npx cap sync android
+
+      - name: Build debug APK
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: HASTA-PRODUCTION-APK
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 30
