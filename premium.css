@@ -763,3 +763,27 @@ header{
 @media(prefers-reduced-motion:reduce){
   .portfolio-filter,.lightbox-nav{transition:none}
 }
+
+
+/* PERFORMANCE MOBILE — garder l'ambiance lumineuse sans animations coûteuses */
+@media(max-width:760px){
+  body{
+    animation:none!important;
+    background-attachment:scroll!important;
+  }
+  body::before,body::after{
+    animation:none!important;
+    will-change:auto!important;
+    opacity:.16;
+  }
+  .hero:before{
+    animation:none!important;
+    opacity:.72;
+  }
+  .hp-splash:before,.hp-splash:after{
+    animation:none!important;
+  }
+  .hp-splash-mark{
+    animation:none!important;
+  }
+}
