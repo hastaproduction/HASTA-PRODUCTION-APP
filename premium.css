@@ -819,3 +819,24 @@ header{
 #clientOrdersList li{padding:8px 0;border-bottom:1px solid #ffffff12}
 .client-logout{margin-top:20px;min-height:45px;padding:0 18px;border:1px solid #f0444470;border-radius:10px;background:#f0444412;color:#ffaaaa;font:inherit;font-weight:750;cursor:pointer}
 @media(max-width:520px){.client-panel{width:calc(100% - 28px);padding:20px 16px}.client-info-grid{grid-template-columns:1fr 1fr}}
+
+/* ===== TABLEAU DE BORD ADMINISTRATEUR HASTA ===== */
+.admin-dashboard{margin:24px 0 4px;padding:20px;border:1px solid rgba(53,232,117,.35);border-radius:18px;background:linear-gradient(145deg,rgba(17,31,21,.98),rgba(8,13,10,.98));box-shadow:0 0 28px rgba(53,232,117,.08)}
+.admin-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.admin-heading h3{margin:5px 0;color:#fff;font-size:1.25rem}
+.admin-mark{padding:7px 10px;border:1px solid rgba(53,232,117,.45);border-radius:8px;color:#65f49a;font-size:.68rem;font-weight:900;letter-spacing:1px}
+.admin-intro,.admin-feedback{color:#aab9ae;font-size:.88rem}
+.admin-summary{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:16px 0;padding:14px;border:1px solid #ffffff16;border-radius:12px;background:#ffffff08;color:#cbd8ce}
+.admin-summary strong{color:#62f69a;font-size:1.5rem}
+.admin-orders{display:grid;gap:12px}
+.admin-order-card{min-width:0;padding:15px;border:1px solid #2b4031;border-radius:13px;background:rgba(255,255,255,.035)}
+.admin-order-card h4{margin:0 0 8px;color:#6cf69e}
+.admin-order-details,.admin-order-description{margin:7px 0;color:#e0e9e2;font-size:.88rem;overflow-wrap:anywhere}
+.admin-order-card small{display:block;margin:9px 0;color:#9eada3;font-size:.76rem;overflow-wrap:anywhere}
+.admin-order-controls{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px;margin-top:12px}
+.admin-order-controls select{min-width:0;min-height:44px;padding:8px;border:1px solid #3a5842;border-radius:9px;background:#080f0a;color:#fff;font:inherit}
+.admin-save-status{min-height:44px;padding:8px 12px;border:0;border-radius:9px;background:linear-gradient(135deg,#53f596,#20c76a);color:#06100a;font:inherit;font-size:.8rem;font-weight:850;cursor:pointer}
+.admin-save-status:disabled{opacity:.6;cursor:wait}
+.admin-feedback.success{color:#66f39a}
+.admin-feedback.error{color:#ff8585}
+@media(max-width:480px){.admin-dashboard{padding:15px}.admin-order-controls{grid-template-columns:1fr}.admin-save-status{width:100%}}
