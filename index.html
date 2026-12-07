@@ -726,6 +726,44 @@ h1{letter-spacing:-1.8px}
   margin: 15px 0 0;
 }
   
+
+/* EXPERIENCE APPLICATION MOBILE HASTA */
+:root{scroll-padding-top:88px}
+body{padding-bottom:0}
+header{background:rgba(7,11,9,.94)}
+.brand-image{filter:drop-shadow(0 0 10px #35e87530)}
+.card,.contact-panel,.testimonial-card{box-shadow:0 12px 35px #00000020}
+.btn,.service-order{min-height:44px}
+#backToTop{display:none;position:fixed;bottom:88px;right:18px;z-index:9998;width:44px;height:44px;border:1px solid #35e875;background:#102016;color:#35e875;border-radius:50%;font-size:24px;box-shadow:0 8px 25px #0008}
+.app-bottom-nav{display:none}
+@media(max-width:760px){
+  body{padding-bottom:76px}
+  header{position:sticky;top:0}
+  .nav{height:66px}
+  .brand-image{width:40px;height:40px}
+  .links{top:66px}
+  .hero{padding:65px 0 50px}
+  h1{font-size:clamp(2.5rem,13vw,4rem)}
+  section{scroll-margin-top:72px}
+  .app-bottom-nav{
+    display:grid;grid-template-columns:repeat(5,1fr);gap:2px;
+    position:fixed;left:10px;right:10px;bottom:calc(9px + env(safe-area-inset-bottom));
+    z-index:10000;padding:8px 5px;
+    background:rgba(15,21,18,.96);backdrop-filter:blur(18px);
+    border:1px solid #314238;border-radius:18px;
+    box-shadow:0 12px 38px #000b
+  }
+  .app-bottom-nav a{
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+    color:#aebbb2;font-size:.62rem;font-weight:700;min-height:48px
+  }
+  .app-bottom-nav a span:first-child{font-size:1.15rem;line-height:1.2}
+  .app-bottom-nav a.active{color:var(--green)}
+  .app-bottom-nav a:active{transform:scale(.94)}
+  .whatsapp-float{bottom:92px;right:14px;padding:9px 13px}
+  #backToTop{bottom:145px}
+}
+
 </style>
   
 <!-- Google Analytics -->
@@ -735,19 +773,16 @@ h1{letter-spacing:-1.8px}
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
   gtag('config', 'G-QYDQ5HCP5X');
-  const backToTop = document.getElementById("backToTop");
-
-window.addEventListener("scroll", function() {
-  backToTop.style.display =
-    window.scrollY > 300 ? "block" : "none";
-});
-
-backToTop.addEventListener("click", function() {
-  window.scrollTo({
-    top: 0,
-    behavior: "smooth"
+  window.addEventListener("DOMContentLoaded", function() {
+    const backToTop = document.getElementById("backToTop");
+    if (!backToTop) return;
+    window.addEventListener("scroll", function() {
+      backToTop.style.display = window.scrollY > 300 ? "block" : "none";
+    });
+    backToTop.addEventListener("click", function() {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
   });
-});
 </script>
   
   <link rel="manifest" href="manifest.webmanifest">
@@ -1320,6 +1355,22 @@ document.getElementById("orderForm").addEventListener("submit", function(e) {
   <script>
     if ('serviceWorker' in navigator) { window.addEventListener('load', () => navigator.serviceWorker.register('./service-worker.js').catch(console.error)); }
   </script>
+
+<nav class="app-bottom-nav" aria-label="Navigation rapide de l'application">
+  <a href="#accueil" class="active"><span>⌂</span><span>Accueil</span></a>
+  <a href="#services"><span>✦</span><span>Services</span></a>
+  <a href="#realisations"><span>▧</span><span>Portfolio</span></a>
+  <a href="#commande"><span>＋</span><span>Commander</span></a>
+  <a href="#contact"><span>☏</span><span>Contact</span></a>
+</nav>
+<script>
+  const appNavLinks = document.querySelectorAll(".app-bottom-nav a");
+  appNavLinks.forEach(link => link.addEventListener("click", () => {
+    appNavLinks.forEach(item => item.classList.remove("active"));
+    link.classList.add("active");
+  }));
+</script>
+
 </body>
   </html>
   
