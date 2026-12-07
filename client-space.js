@@ -6,6 +6,7 @@ import {
 import {
   getFirestore, doc, setDoc, getDoc, collection, query, where, getDocs, addDoc, updateDoc
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+import { getMessaging, getToken, isSupported, onMessage } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-messaging.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyAuciV82FMNcS8eaTmKoRhW6MaZhbuSeCQ",
@@ -19,6 +20,9 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
+const VAPID_PUBLIC_KEY = "BL9_AxYNXGpriIeghhTJdDlq5g0oEKSTIriiyZ-Kq6PpW5m9JrBIMvjtc4so8hKFaPRPXyKby49GnraKBdroSp8";
+let messaging = null;
+let foregroundMessageHandlerReady = false;
 
 const $ = (id) => document.getElementById(id);
 const authView = $("clientAuthView");
@@ -125,6 +129,54 @@ async function showAccount(user) {
 }
 
 
+
+/* NOTIFICATIONS PUSH ANDROID / WEB */
+async function enablePushNotifications(user, button, statusBox) {
+  if (!("Notification" in window) || !("serviceWorker" in navigator)) {
+    statusBox.textContent = "Ce navigateur ne prend pas en charge les notifications push.";
+    return;
+  }
+  button.disabled = true;
+  button.textContent = "Activation…";
+  try {
+    if (!(await isSupported())) throw new Error("Ce navigateur ne prend pas en charge Firebase Cloud Messaging.");
+    if (Notification.permission === "denied") {
+      throw new Error("Les notifications sont bloquées dans les paramètres du navigateur. Autorisez-les pour ce site.");
+    }
+    const permission = Notification.permission === "granted"
+      ? "granted"
+      : await Notification.requestPermission();
+    if (permission !== "granted") throw new Error("Autorisation refusée. Vous pourrez réessayer depuis les paramètres du site.");
+    messaging = messaging || getMessaging(app);
+    const registration = await navigator.serviceWorker.ready;
+    const token = await getToken(messaging, {
+      vapidKey: VAPID_PUBLIC_KEY,
+      serviceWorkerRegistration: registration
+    });
+    if (!token) throw new Error("Firebase n'a pas pu créer le jeton de notification. Réessayez.");
+    await setDoc(doc(db, "users", user.uid), {
+      fcmToken: token,
+      fcmTokenUpdatedAt: new Date().toISOString()
+    }, { merge: true });
+    statusBox.textContent = "Notifications activées sur cet appareil.";
+    button.textContent = "Notifications activées";
+    button.disabled = true;
+    if (!foregroundMessageHandlerReady) {
+      onMessage(messaging, payload => {
+        const title = payload.notification?.title || "HASTA PRODUCTION";
+        const body = payload.notification?.body || "Une mise à jour est disponible.";
+        statusBox.textContent = title + " — " + body;
+      });
+      foregroundMessageHandlerReady = true;
+    }
+  } catch (error) {
+    console.error("Activation des notifications push :", error);
+    statusBox.textContent = error.message || "Impossible d'activer les notifications.";
+    button.disabled = false;
+    button.textContent = "Réessayer l'activation";
+  }
+}
+
 /* CENTRE DE NOTIFICATIONS CLIENT */
 async function loadClientNotifications(user) {
   let panel = $("clientNotifications");
@@ -132,14 +184,25 @@ async function loadClientNotifications(user) {
     panel = document.createElement("section");
     panel.id = "clientNotifications";
     panel.className = "client-notifications";
-    panel.innerHTML = '<div class="notification-heading"><div><span class="client-kicker">Restez informé</span><h3>Mes notifications</h3></div><span id="notificationUnread" class="notification-count">0 nouvelle</span></div><p id="notificationMessage" class="notification-message">Chargement des notifications…</p><ul id="notificationList" class="notification-list"></ul>';
+    panel.innerHTML = '<div class="notification-heading"><div><span class="client-kicker">Restez informé</span><h3>Mes notifications</h3></div><span id="notificationUnread" class="notification-count">0 nouvelle</span></div><p id="notificationMessage" class="notification-message">Chargement des notifications…</p><button type="button" id="enablePushNotifications" class="notification-read">Activer les notifications sur mon téléphone</button><p id="pushNotificationStatus" class="notification-message">Recevez les alertes même lorsque l’application est fermée.</p><ul id="notificationList" class="notification-list"></ul>';
     const ordersPanel = document.querySelector(".client-orders");
     if (ordersPanel) ordersPanel.after(panel);
   }
   const list = $("notificationList");
   const messageBox = $("notificationMessage");
   const unreadBadge = $("notificationUnread");
+  const pushButton = $("enablePushNotifications");
+  const pushStatus = $("pushNotificationStatus");
   if (!list || !messageBox || !unreadBadge) return;
+  if (pushButton && !pushButton.dataset.bound) {
+    pushButton.dataset.bound = "true";
+    pushButton.addEventListener("click", () => enablePushNotifications(user, pushButton, pushStatus));
+  }
+  if (pushButton && Notification.permission === "granted") {
+    pushButton.textContent = "Notifications autorisées sur ce téléphone";
+    pushButton.disabled = true;
+    if (pushStatus) pushStatus.textContent = "Autorisation accordée. L'envoi des alertes sera activé après la configuration du serveur.";
+  }
   list.replaceChildren();
   messageBox.textContent = "Chargement des notifications…";
   try {
