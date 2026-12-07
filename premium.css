@@ -484,3 +484,72 @@ img,video,iframe,canvas,svg{
     max-width:100%;
   }
 }
+
+
+/* FIX LARGEUR MOBILE ET DESKTOP — aucun débordement horizontal */
+html{
+  overflow-x:clip!important;
+  width:100%;
+  max-width:100%;
+}
+body{
+  overflow-x:clip!important;
+  width:100%;
+  max-width:100%;
+}
+body > *{
+  max-width:100%;
+}
+main{
+  width:100%;
+  max-width:100%;
+  min-width:0;
+  overflow-x:clip;
+}
+main > section,
+header,
+footer{
+  width:100%;
+  max-width:100%;
+  min-width:0;
+}
+.container,
+.nav,
+.hero-content,
+.grid,
+.portfolio,
+.about-grid,
+.testimonials,
+.contact-grid,
+.video-grid,
+.order-form,
+.faq-container{
+  min-width:0!important;
+  max-width:100%;
+}
+.grid,
+.portfolio,
+.testimonials,
+.contact-grid,
+.video-grid{
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));
+}
+.nav{min-width:0}
+.nav > *{min-width:0}
+.brand{min-width:0}
+.brand-copy{min-width:0;overflow-wrap:anywhere}
+p,h1,h2,h3,a,button,span{
+  overflow-wrap:anywhere;
+}
+.hero:before,.cta:after,.card:after{
+  max-width:100%;
+}
+@media(max-width:760px){
+  html,body,main{overflow-x:clip!important}
+  .container{width:calc(100% - 28px)!important}
+  .grid,.portfolio,.testimonials,.contact-grid,.video-grid{
+    grid-template-columns:minmax(0,1fr)!important;
+  }
+  .nav{gap:8px}
+  .links{max-width:100%;min-width:0}
+}
