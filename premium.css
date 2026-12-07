@@ -352,34 +352,28 @@ body{
     linear-gradient(135deg,#0a0e0c,#090b0d 60%)!important;
 }
 
-/* Fond néon animé — halos verts et rouges en mouvement lent */
+/* Fond néon animé — halos verts et rouges en mouvement fluide */
 body{
   background-color:#090b0d!important;
   background-image:
-    radial-gradient(ellipse at 15% 25%,rgba(53,232,117,.16),transparent 34%),
-    radial-gradient(ellipse at 85% 72%,rgba(235,45,62,.13),transparent 36%),
-    radial-gradient(ellipse at 52% 110%,rgba(53,232,117,.08),transparent 42%)!important;
-  background-size:180% 180%,180% 180%,160% 160%!important;
-  background-position:0% 20%,100% 80%,50% 100%!important;
+    radial-gradient(ellipse at 12% 22%,rgba(53,232,117,.22),transparent 38%),
+    radial-gradient(ellipse at 88% 76%,rgba(255,48,72,.18),transparent 40%),
+    radial-gradient(ellipse at 52% 110%,rgba(53,232,117,.12),transparent 44%),
+    radial-gradient(ellipse at 50% 50%,rgba(28,70,48,.12),transparent 65%)!important;
+  background-size:220% 220%,220% 220%,190% 190%,160% 160%!important;
+  background-position:0% 15%,100% 85%,50% 100%,50% 50%!important;
+  background-repeat:no-repeat!important;
   background-attachment:fixed!important;
-  animation:hpNeonBackground 18s ease-in-out infinite alternate;
+  animation:hpNeonBackground 22s ease-in-out infinite alternate!important;
 }
 @keyframes hpNeonBackground{
-  0%{
-    background-position:0% 20%,100% 80%,50% 100%;
-    filter:brightness(.96);
-  }
-  50%{
-    background-position:55% 45%,35% 55%,65% 70%;
-    filter:brightness(1.08);
-  }
-  100%{
-    background-position:100% 75%,0% 25%,35% 30%;
-    filter:brightness(1);
-  }
+  0%{background-position:0% 15%,100% 85%,50% 100%,50% 50%}
+  35%{background-position:38% 45%,65% 58%,72% 78%,42% 58%}
+  70%{background-position:78% 72%,22% 28%,30% 48%,60% 40%}
+  100%{background-position:100% 90%,0% 10%,15% 20%,50% 50%}
 }
 @media(max-width:760px){
-  body{background-attachment:scroll!important}
+  body{background-attachment:scroll!important;animation-duration:26s!important}
 }
 @media(prefers-reduced-motion:reduce){
   body{animation:none!important}
