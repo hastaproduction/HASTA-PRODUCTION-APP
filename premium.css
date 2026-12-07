@@ -840,3 +840,20 @@ header{
 .admin-feedback.success{color:#66f39a}
 .admin-feedback.error{color:#ff8585}
 @media(max-width:480px){.admin-dashboard{padding:15px}.admin-order-controls{grid-template-columns:1fr}.admin-save-status{width:100%}}
+
+
+/* ===== CENTRE DE NOTIFICATIONS CLIENT ===== */
+.client-notifications{margin:18px 0 4px;padding:18px;border:1px solid rgba(53,232,117,.25);border-radius:15px;background:linear-gradient(145deg,rgba(16,27,20,.96),rgba(8,13,10,.97))}
+.notification-heading{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.notification-heading h3{margin:4px 0 8px;color:#fff}
+.notification-count{padding:6px 9px;border:1px solid rgba(53,232,117,.35);border-radius:999px;color:#70f5a0;font-size:.72rem;font-weight:800;white-space:nowrap}
+.notification-message{margin:8px 0;color:#aab9ae;font-size:.86rem}
+.notification-list{display:grid;gap:10px;margin:12px 0 0;padding:0;list-style:none}
+.notification-item{padding:13px;border:1px solid #314638;border-radius:12px;background:rgba(255,255,255,.035)}
+.notification-item.is-unread{border-left:3px solid #35e875;background:rgba(53,232,117,.07)}
+.notification-item strong{display:block;color:#eaffef;font-size:.9rem}
+.notification-item p{margin:7px 0;color:#c4d1c8;font-size:.86rem}
+.notification-item small{display:block;color:#8fa095;font-size:.74rem}
+.notification-item.is-read{opacity:.78}
+.notification-read{margin-top:10px;min-height:36px;padding:7px 11px;border:1px solid rgba(53,232,117,.4);border-radius:8px;background:rgba(53,232,117,.09);color:#75f5a2;font:inherit;font-size:.78rem;font-weight:750;cursor:pointer}
+.notification-read:disabled{opacity:.55}
