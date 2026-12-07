@@ -29,7 +29,7 @@ self.addEventListener("fetch", event => {
   // This prevents installed copies from keeping an old design.
   const isAppFile =
     event.request.mode === "navigate" ||
-    /\\.(html|css|js|webmanifest)$/i.test(url.pathname);
+    [".html", ".css", ".js", ".webmanifest"].some(ext => url.pathname.endsWith(ext));
 
   if (isAppFile) {
     event.respondWith(
