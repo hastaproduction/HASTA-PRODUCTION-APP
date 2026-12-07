@@ -787,3 +787,35 @@ header{
     animation:none!important;
   }
 }
+
+
+/* ===== ESPACE CLIENT HASTA PRODUCTION ===== */
+.client-section{position:relative}
+.client-panel{width:min(100% - 36px,680px);margin:0 auto;padding:clamp(20px,4vw,34px);border:1px solid #31553d;border-radius:22px;background:linear-gradient(145deg,rgba(20,32,24,.96),rgba(9,14,11,.98));box-shadow:0 18px 55px #0006,0 0 28px #35e8750c}
+.client-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:24px;padding:5px;border-radius:13px;background:#080d09}
+.client-tab{min-height:44px;border:1px solid transparent;border-radius:10px;background:transparent;color:#aebbb1;font:inherit;font-weight:750;cursor:pointer}
+.client-tab.active{color:#07110a;background:linear-gradient(135deg,#53f596,#20c76a);box-shadow:0 5px 18px #35e87524}
+#clientAuthForm{display:grid;gap:10px}
+#clientAuthForm label{margin-top:7px;color:#dce8df;font-weight:650}
+#clientAuthForm input{width:100%;min-height:49px;padding:12px 14px;border:1px solid #34483a;border-radius:11px;background:#090f0b;color:#fff;font:inherit;outline:none}
+#clientAuthForm input:focus{border-color:#35e875;box-shadow:0 0 0 3px #35e87520}
+.client-submit{width:100%;margin-top:12px;min-height:50px}
+.client-feedback{min-height:24px;margin:15px 0 0;color:#aab9ae;font-size:.9rem}
+.client-feedback.error{color:#ff8585}
+.client-feedback.success{color:#66f39a}
+.client-account-head{display:flex;align-items:center;gap:15px;padding-bottom:22px;border-bottom:1px solid #ffffff16}
+.client-avatar{display:grid;place-items:center;width:58px;height:58px;flex:0 0 58px;border-radius:18px;background:linear-gradient(135deg,#35e875,#147b42);color:#06100a;font-weight:950;font-size:1.15rem;box-shadow:0 0 24px #35e8752b}
+.client-kicker{color:#35e875;font-size:.78rem;font-weight:800;text-transform:uppercase;letter-spacing:1px}
+.client-account-head h3{margin:4px 0;color:#fff}
+.client-account-head p{margin:0;color:#aab9ae;overflow-wrap:anywhere}
+.client-info-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0}
+.client-info-grid div{padding:15px;border:1px solid #ffffff14;border-radius:13px;background:#ffffff06}
+.client-info-grid span{display:block;color:#aab9ae;font-size:.8rem;margin-bottom:7px}
+.client-info-grid strong{color:#fff;font-size:1rem;overflow-wrap:anywhere}
+.client-orders{padding:17px;border-radius:14px;background:#080e0a;border:1px solid #263a2c}
+.client-orders h3{margin:0 0 8px;color:#fff}
+.client-orders p{color:#aab9ae;margin:0}
+#clientOrdersList{padding-left:20px;color:#dce8df}
+#clientOrdersList li{padding:8px 0;border-bottom:1px solid #ffffff12}
+.client-logout{margin-top:20px;min-height:45px;padding:0 18px;border:1px solid #f0444470;border-radius:10px;background:#f0444412;color:#ffaaaa;font:inherit;font-weight:750;cursor:pointer}
+@media(max-width:520px){.client-panel{width:calc(100% - 28px);padding:20px 16px}.client-info-grid{grid-template-columns:1fr 1fr}}
