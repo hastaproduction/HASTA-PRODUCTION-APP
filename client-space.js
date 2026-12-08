@@ -195,9 +195,9 @@ async function showAccount(user) {
 /* FACTURE PDF CLIENT — SANS INDICATION DE PRIX */
 function pdfSafeText(value) {
   return String(value ?? "")
-    .normalize("NFKD").replace(/[\\u0300-\\u036f]/g, "")
-    .replace(/[^\\x20-\\x7E]/g, " ")
-    .replace(/\\\\/g, "\\\\\\\\").replace(/\\(/g, "\\\\(").replace(/\\)/g, "\\\\)");
+    .normalize("NFKD").replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^\x20-\x7E]/g, " ")
+    .replace(/\\/g, "\\\\").replace(/\(/g, "\\(").replace(/\)/g, "\\)");
 }
 
 function downloadOrderInvoice({ id, data, clientName }) {
