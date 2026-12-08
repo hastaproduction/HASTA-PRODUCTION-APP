@@ -293,15 +293,15 @@ async function downloadOrderInvoice({ id, data, clientName }) {
     rect(48, 459, 499, 23, "0.035 0.043 0.051");
     text("SERVICE", 62, 467, 9, "F2", "1 1 1");
     text("DESCRIPTION", 250, 467, 9, "F2", "1 1 1");
-    rect(48, 424, 499, 35, "0.96 0.97 0.96");
+    rect(48, 389, 499, 70, "0.96 0.97 0.96");
     text(wrap(data.service || "Service demande", 28)[0].slice(0, 28), 62, 438, 9, "F2");
     const descriptionLines = wrap(data.description || "Aucune description fournie.", 47).slice(0, 5);
     descriptionLines.forEach((value, index) => text(value, 250, 443 - index * 13, 8));
-    line(48, 407, 547, 407, "0.83 0.86 0.83", 0.8);
+    line(48, 377, 547, 377, "0.83 0.86 0.83", 0.8);
 
-    text("INFORMATIONS COMPLEMENTAIRES", 48, 375, 9, "F2", "0.08 0.35 0.20");
-    text("Ce document confirme l'enregistrement de la prestation mentionnee ci-dessus.", 48, 354, 9);
-    text("Pour toute question, contactez HASTA PRODUCTION.", 48, 338, 9);
+    text("INFORMATIONS COMPLEMENTAIRES", 48, 348, 9, "F2", "0.08 0.35 0.20");
+    text("Ce document confirme l'enregistrement de la prestation mentionnee ci-dessus.", 48, 327, 9);
+    text("Pour toute question, contactez HASTA PRODUCTION.", 48, 311, 9);
     rect(48, 250, 499, 1, "0.208 0.91 0.459");
     text("Merci pour votre confiance !", 48, 222, 13, "F2", "0.08 0.35 0.20");
     text("HASTA PRODUCTION", 48, 195, 10, "F2");
