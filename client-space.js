@@ -114,8 +114,62 @@ async function showAccount(user) {
       $("clientOrdersMessage").textContent = "Voici vos commandes enregistrées :";
       snapshot.forEach((item) => {
         const data = item.data();
+        const status = ["Reçue", "En cours", "Terminée", "Annulée"].includes(data.status) ? data.status : "Reçue";
         const li = document.createElement("li");
-        li.textContent = [data.service || "Commande", data.status || "En attente", data.createdAt || ""].filter(Boolean).join(" · ");
+        li.className = "client-order-card";
+
+        const heading = document.createElement("div");
+        heading.className = "client-order-heading";
+        const service = document.createElement("strong");
+        service.className = "client-order-service";
+        service.textContent = data.service || "Commande";
+        const badge = document.createElement("span");
+        badge.className = "order-status-badge status-" + status.toLowerCase().replaceAll(" ", "-");
+        badge.textContent = status;
+        heading.append(service, badge);
+
+        const date = document.createElement("p");
+        date.className = "client-order-date";
+        const parsedDate = data.createdAt ? new Date(data.createdAt) : null;
+        date.textContent = parsedDate && !Number.isNaN(parsedDate.getTime())
+          ? "Passée le " + parsedDate.toLocaleDateString("fr-FR", { day: "2-digit", month: "long", year: "numeric" })
+          : "Date non renseignée";
+
+        const description = document.createElement("p");
+        description.className = "client-order-description";
+        description.textContent = data.description || "Aucune description fournie.";
+
+        li.append(heading, date, description);
+
+        if (status === "Annulée") {
+          const cancelled = document.createElement("p");
+          cancelled.className = "client-order-cancelled";
+          cancelled.textContent = "Cette commande a été annulée.";
+          li.appendChild(cancelled);
+        } else {
+          const stages = ["Reçue", "En cours", "Terminée"];
+          const currentStage = stages.indexOf(status);
+          const progress = document.createElement("div");
+          progress.className = "order-progress";
+          progress.setAttribute("role", "group");
+          progress.setAttribute("aria-label", "Progression : " + status);
+          const track = document.createElement("div");
+          track.className = "order-progress-track";
+          const fill = document.createElement("span");
+          fill.className = "order-progress-fill";
+          fill.style.width = ((currentStage + 1) / stages.length * 100) + "%";
+          track.appendChild(fill);
+          const steps = document.createElement("div");
+          steps.className = "order-progress-steps";
+          stages.forEach((stage, index) => {
+            const step = document.createElement("span");
+            step.className = "order-progress-step" + (index <= currentStage ? " is-complete" : "");
+            step.textContent = stage;
+            steps.appendChild(step);
+          });
+          progress.append(track, steps);
+          li.appendChild(progress);
+        }
         $("clientOrdersList").appendChild(li);
       });
     }
