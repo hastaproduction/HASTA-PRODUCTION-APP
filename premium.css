@@ -1085,12 +1085,12 @@ input,select,textarea{max-width:100%;min-width:0}
 
 
 
-/* ===== ARRIERE-PLAN PHOTO HASTA PRODUCTION ===== */
-html{background:#070a08}
+/* ===== ARRIERE-PLAN PHOTO PERSONNALISE ===== */
+html,body{background:transparent!important}
 body{
   position:relative;
   isolation:isolate;
-  background:transparent!important;
+  background-color:#050907!important;
 }
 body::before{
   content:"";
@@ -1099,27 +1099,21 @@ body::before{
   z-index:-1;
   pointer-events:none;
   background:
-    linear-gradient(110deg,rgba(3,7,5,.86),rgba(3,7,5,.68) 48%,rgba(3,7,5,.58)),
-    url("./images/hasta-background.webp") center center / cover no-repeat;
+    linear-gradient(110deg,rgba(3,7,5,.72),rgba(3,7,5,.58) 48%,rgba(3,7,5,.52)),
+    url("./file_00000000fb5c81f4aae121ebe0b1c378.png") center center / cover no-repeat;
 }
 @media(max-width:760px){
   body::before{
     background:
-      linear-gradient(180deg,rgba(3,7,5,.78),rgba(3,7,5,.72) 55%,rgba(3,7,5,.84)),
-      url("./images/hasta-background.webp") 62% center / cover no-repeat;
+      linear-gradient(180deg,rgba(3,7,5,.68),rgba(3,7,5,.60) 55%,rgba(3,7,5,.72)),
+      url("./file_00000000fb5c81f4aae121ebe0b1c378.png") 62% center / cover no-repeat;
   }
 }
-
-
-/* Arriere-plan personnalise fourni par l'utilisateur */
-body{
-  background-color:#050907!important;
-  background-image:
-    linear-gradient(rgba(4,8,6,.78),rgba(4,8,6,.86)),
-    url("./file_00000000fb5c81f4aae121ebe0b1c378.png")!important;
-  background-position:center center!important;
-  background-size:cover!important;
-  background-repeat:no-repeat!important;
-  background-attachment:fixed!important;
+/* Les grandes zones restent translucides pour laisser voir la photo. */
+main,main>section,.hero,.about,.client-section{
+  background-color:rgba(5,9,7,.42)!important;
+  background-image:none!important;
 }
-@media(max-width:760px){body{background-attachment:scroll!important}}
+header{
+  background:rgba(9,11,13,.78)!important;
+}
