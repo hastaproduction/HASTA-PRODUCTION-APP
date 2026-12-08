@@ -193,12 +193,32 @@ async function showAccount(user) {
 
 
 /* FACTURE PDF CLIENT — SANS INDICATION DE PRIX */
+let hastaJsPdfPromise;
+async function getHastaJsPDF() {
+  if (window.jspdf?.jsPDF) return window.jspdf.jsPDF;
+  if (!hastaJsPdfPromise) {
+    hastaJsPdfPromise = new Promise((resolve, reject) => {
+      const script = document.createElement("script");
+      script.src = "https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js";
+      script.async = true;
+      script.onload = () => {
+        if (window.jspdf?.jsPDF) resolve(window.jspdf.jsPDF);
+        else reject(new Error("La bibliothèque PDF n'a pas été initialisée."));
+      };
+      script.onerror = () => reject(new Error("Impossible de charger la bibliothèque PDF."));
+      document.head.appendChild(script);
+    });
+  }
+  return hastaJsPdfPromise;
+}
+
 async function downloadOrderInvoice({ id, data, clientName }) {
   try {
-    const { jsPDF } = await import("https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.es.min.js");
+    const jsPDF = await getHastaJsPDF();
     const pdf = new jsPDF();
-    const date = data.createdAt ? new Date(data.createdAt) : new Date();
-    const invoiceNumber = "HP-" + id.slice(-8).toUpperCase();
+    const rawDate = data.createdAt?.toDate ? data.createdAt.toDate() : (data.createdAt ? new Date(data.createdAt) : new Date());
+    const date = Number.isNaN(rawDate.getTime()) ? new Date() : rawDate;
+    const invoiceNumber = "HP-" + String(id).slice(-8).toUpperCase();
     pdf.setFillColor(9, 20, 13);
     pdf.rect(0, 0, 210, 42, "F");
     pdf.setTextColor(90, 245, 145);
@@ -221,12 +241,10 @@ async function downloadOrderInvoice({ id, data, clientName }) {
     pdf.setFontSize(12);
     pdf.text("Détail de la commande", 15, 132);
     pdf.setFontSize(10);
-    const serviceLines = pdf.splitTextToSize(String(data.service || "Service HASTA PRODUCTION"), 175);
-    pdf.text(serviceLines, 15, 142);
-    const descriptionLines = pdf.splitTextToSize(String(data.description || "—"), 175);
-    pdf.text(descriptionLines, 15, 154);
-    pdf.setDrawColor(53, 232, 117);
-    pdf.line(15, 190, 195, 190);
+    const serviceLines = pdf.splitTextToSize("Service : " + String(data.service || "Service demandé"), 180);
+    pdf.text(serviceLines, 15, 143);
+    const descriptionLines = pdf.splitTextToSize("Description : " + String(data.description || "Aucune description"), 180);
+    pdf.text(descriptionLines, 15, 143 + serviceLines.length * 6 + 8);
     pdf.setTextColor(90, 100, 93);
     pdf.setFontSize(9);
     pdf.text("Merci pour votre confiance.", 15, 280);
@@ -234,7 +252,7 @@ async function downloadOrderInvoice({ id, data, clientName }) {
     pdf.save("Facture-" + invoiceNumber + ".pdf");
   } catch (error) {
     console.error("Création facture PDF :", error);
-    alert("Impossible de créer la facture. Vérifiez votre connexion Internet puis réessayez.");
+    alert("La facture n'a pas pu être créée. Vérifiez la connexion Internet et réessayez. Détail : " + (error?.message || "erreur inconnue"));
   }
 }
 
