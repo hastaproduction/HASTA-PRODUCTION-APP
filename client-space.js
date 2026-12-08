@@ -193,66 +193,84 @@ async function showAccount(user) {
 
 
 /* FACTURE PDF CLIENT — SANS INDICATION DE PRIX */
-let hastaJsPdfPromise;
-async function getHastaJsPDF() {
-  if (window.jspdf?.jsPDF) return window.jspdf.jsPDF;
-  if (!hastaJsPdfPromise) {
-    hastaJsPdfPromise = new Promise((resolve, reject) => {
-      const script = document.createElement("script");
-      script.src = "https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js";
-      script.async = true;
-      script.onload = () => {
-        if (window.jspdf?.jsPDF) resolve(window.jspdf.jsPDF);
-        else reject(new Error("La bibliothèque PDF n'a pas été initialisée."));
-      };
-      script.onerror = () => reject(new Error("Impossible de charger la bibliothèque PDF."));
-      document.head.appendChild(script);
-    });
-  }
-  return hastaJsPdfPromise;
+function pdfSafeText(value) {
+  return String(value ?? "")
+    .normalize("NFKD").replace(/[\\u0300-\\u036f]/g, "")
+    .replace(/[^\\x20-\\x7E]/g, " ")
+    .replace(/\\\\/g, "\\\\\\\\").replace(/\\(/g, "\\\\(").replace(/\\)/g, "\\\\)");
 }
 
-async function downloadOrderInvoice({ id, data, clientName }) {
+function downloadOrderInvoice({ id, data, clientName }) {
   try {
-    const jsPDF = await getHastaJsPDF();
-    const pdf = new jsPDF();
-    const rawDate = data.createdAt?.toDate ? data.createdAt.toDate() : (data.createdAt ? new Date(data.createdAt) : new Date());
-    const date = Number.isNaN(rawDate.getTime()) ? new Date() : rawDate;
+    const dateValue = data.createdAt?.toDate ? data.createdAt.toDate() : (data.createdAt ? new Date(data.createdAt) : new Date());
+    const date = Number.isNaN(dateValue.getTime()) ? new Date() : dateValue;
     const invoiceNumber = "HP-" + String(id).slice(-8).toUpperCase();
-    pdf.setFillColor(9, 20, 13);
-    pdf.rect(0, 0, 210, 42, "F");
-    pdf.setTextColor(90, 245, 145);
-    pdf.setFontSize(20);
-    pdf.text("HASTA PRODUCTION", 15, 19);
-    pdf.setTextColor(255, 255, 255);
-    pdf.setFontSize(10);
-    pdf.text("La passion de la créativité", 15, 28);
-    pdf.setTextColor(25, 35, 28);
-    pdf.setFontSize(18);
-    pdf.text("FACTURE", 15, 60);
-    pdf.setFontSize(10);
-    pdf.text("N° : " + invoiceNumber, 15, 70);
-    pdf.text("Date : " + date.toLocaleDateString("fr-FR"), 15, 77);
-    pdf.setFontSize(12);
-    pdf.text("Client", 15, 96);
-    pdf.setFontSize(10);
-    pdf.text(String(clientName || data.customerName || "Client"), 15, 104);
-    pdf.text(String(data.customerEmail || ""), 15, 111);
-    pdf.setFontSize(12);
-    pdf.text("Détail de la commande", 15, 132);
-    pdf.setFontSize(10);
-    const serviceLines = pdf.splitTextToSize("Service : " + String(data.service || "Service demandé"), 180);
-    pdf.text(serviceLines, 15, 143);
-    const descriptionLines = pdf.splitTextToSize("Description : " + String(data.description || "Aucune description"), 180);
-    pdf.text(descriptionLines, 15, 143 + serviceLines.length * 6 + 8);
-    pdf.setTextColor(90, 100, 93);
-    pdf.setFontSize(9);
-    pdf.text("Merci pour votre confiance.", 15, 280);
-    pdf.text("HASTA PRODUCTION — Mali", 15, 286);
-    pdf.save("Facture-" + invoiceNumber + ".pdf");
+    const rawLines = [
+      "HASTA PRODUCTION",
+      "La passion de la creativite",
+      "",
+      "FACTURE",
+      "Numero : " + invoiceNumber,
+      "Date : " + date.toLocaleDateString("fr-FR"),
+      "",
+      "CLIENT",
+      pdfSafeText(clientName || data.customerName || "Client"),
+      pdfSafeText(data.customerEmail || ""),
+      "",
+      "DETAIL DE LA COMMANDE",
+      "Service : " + pdfSafeText(data.service || "Service demande"),
+      "Description : " + pdfSafeText(data.description || "Aucune description"),
+      "",
+      "Merci pour votre confiance.",
+      "HASTA PRODUCTION - Mali"
+    ];
+    const lines = [];
+    for (const line of rawLines) {
+      let remaining = line;
+      while (remaining.length > 85) {
+        lines.push(remaining.slice(0, 85));
+        remaining = remaining.slice(85);
+      }
+      lines.push(remaining);
+    }
+    const commands = ["BT", "/F1 11 Tf", "50 790 Td", "14 TL"];
+    lines.slice(0, 48).forEach((line, index) => {
+      if (index) commands.push("T*");
+      const size = index === 0 ? 18 : (line === "FACTURE" ? 15 : 11);
+      commands.push("/F1 " + size + " Tf");
+      commands.push("(" + pdfSafeText(line) + ") Tj");
+    });
+    commands.push("ET");
+    const stream = commands.join("\n");
+    const objects = [
+      "<< /Type /Catalog /Pages 2 0 R >>",
+      "<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
+      "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>",
+      "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>",
+      "<< /Length " + stream.length + " >>\nstream\n" + stream + "\nendstream"
+    ];
+    let pdf = "%PDF-1.4\n";
+    const offsets = [0];
+    objects.forEach((obj, i) => {
+      offsets.push(pdf.length);
+      pdf += (i + 1) + " 0 obj\n" + obj + "\nendobj\n";
+    });
+    const xrefOffset = pdf.length;
+    pdf += "xref\n0 " + (objects.length + 1) + "\n0000000000 65535 f \n";
+    for (let i = 1; i < offsets.length; i++) pdf += String(offsets[i]).padStart(10, "0") + " 00000 n \n";
+    pdf += "trailer\n<< /Size " + (objects.length + 1) + " /Root 1 0 R >>\nstartxref\n" + xrefOffset + "\n%%EOF";
+    const blob = new Blob([pdf], { type: "application/pdf" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "Facture-" + invoiceNumber + ".pdf";
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 30000);
   } catch (error) {
     console.error("Création facture PDF :", error);
-    alert("La facture n'a pas pu être créée. Vérifiez la connexion Internet et réessayez. Détail : " + (error?.message || "erreur inconnue"));
+    alert("Erreur lors de la création de la facture : " + (error?.message || "erreur inconnue"));
   }
 }
 
