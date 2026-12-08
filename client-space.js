@@ -170,6 +170,24 @@ async function showAccount(user) {
           progress.append(track, steps);
           li.appendChild(progress);
         }
+        if (data.amount !== undefined && Number.isFinite(Number(data.amount))) {
+          const amount = document.createElement("p");
+          amount.className = "client-order-amount";
+          amount.textContent = "Montant à payer : " + Number(data.amount).toLocaleString("fr-FR") + " FCFA";
+          const invoiceButton = document.createElement("button");
+          invoiceButton.type = "button";
+          invoiceButton.className = "invoice-download";
+          invoiceButton.textContent = "Télécharger ma facture PDF";
+          invoiceButton.addEventListener("click", () => downloadOrderInvoice({
+            id: item.id, data, clientName: $("clientProfileName").textContent
+          }));
+          li.append(amount, invoiceButton);
+        } else {
+          const amountPending = document.createElement("p");
+          amountPending.className = "client-order-amount-pending";
+          amountPending.textContent = "Montant : en attente de confirmation";
+          li.appendChild(amountPending);
+        }
         $("clientOrdersList").appendChild(li);
       });
     }
@@ -183,6 +201,59 @@ async function showAccount(user) {
 }
 
 
+
+/* FACTURE PDF CLIENT */
+async function downloadOrderInvoice({ id, data, clientName }) {
+  try {
+    const { jsPDF } = await import("https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.es.min.js");
+    const pdf = new jsPDF();
+    const date = data.createdAt ? new Date(data.createdAt) : new Date();
+    const invoiceNumber = "HP-" + id.slice(-8).toUpperCase();
+    const money = Number(data.amount).toLocaleString("fr-FR") + " FCFA";
+    pdf.setFillColor(9, 20, 13);
+    pdf.rect(0, 0, 210, 42, "F");
+    pdf.setTextColor(90, 245, 145);
+    pdf.setFontSize(20);
+    pdf.text("HASTA PRODUCTION", 15, 19);
+    pdf.setTextColor(255, 255, 255);
+    pdf.setFontSize(10);
+    pdf.text("La passion de la créativité", 15, 28);
+    pdf.setTextColor(25, 35, 28);
+    pdf.setFontSize(18);
+    pdf.text("FACTURE", 15, 60);
+    pdf.setFontSize(10);
+    pdf.text("N° : " + invoiceNumber, 15, 70);
+    pdf.text("Date : " + date.toLocaleDateString("fr-FR"), 15, 77);
+    pdf.setFontSize(12);
+    pdf.text("Client", 15, 96);
+    pdf.setFontSize(10);
+    pdf.text(String(clientName || data.customerName || "Client"), 15, 104);
+    pdf.text(String(data.customerEmail || ""), 15, 111);
+    pdf.setFontSize(12);
+    pdf.text("Détail de la commande", 15, 132);
+    pdf.setFontSize(10);
+    const serviceLines = pdf.splitTextToSize(String(data.service || "Service HASTA PRODUCTION"), 175);
+    pdf.text(serviceLines, 15, 142);
+    const descriptionLines = pdf.splitTextToSize(String(data.description || "—"), 175);
+    pdf.text(descriptionLines, 15, 154);
+    const totalY = Math.max(178, 160 + descriptionLines.length * 6);
+    pdf.setDrawColor(53, 232, 117);
+    pdf.line(15, totalY, 195, totalY);
+    pdf.setFontSize(13);
+    pdf.text("TOTAL À PAYER", 15, totalY + 12);
+    pdf.setTextColor(15, 135, 65);
+    pdf.setFontSize(16);
+    pdf.text(money, 195, totalY + 12, { align: "right" });
+    pdf.setTextColor(90, 100, 93);
+    pdf.setFontSize(9);
+    pdf.text("Merci pour votre confiance.", 15, 280);
+    pdf.text("HASTA PRODUCTION — Mali", 15, 286);
+    pdf.save("Facture-" + invoiceNumber + ".pdf");
+  } catch (error) {
+    console.error("Création facture PDF :", error);
+    alert("Impossible de créer la facture. Vérifiez votre connexion Internet puis réessayez.");
+  }
+}
 
 /* NOTIFICATIONS PUSH ANDROID / WEB */
 async function enablePushNotifications(user, button, statusBox) {
@@ -469,7 +540,47 @@ async function showAdminDashboard(user) {
       });
 
       controls.append(select, save);
-      card.append(title, details, description, date, controls);
+
+      const amountControls = document.createElement("div");
+      amountControls.className = "admin-amount-controls";
+      const amountInput = document.createElement("input");
+      amountInput.type = "number";
+      amountInput.min = "1";
+      amountInput.step = "1";
+      amountInput.inputMode = "numeric";
+      amountInput.placeholder = "Montant en FCFA";
+      amountInput.setAttribute("aria-label", "Montant de la commande en FCFA");
+      amountInput.value = Number.isFinite(Number(data.amount)) && data.amount !== undefined ? String(data.amount) : "";
+      const saveAmount = document.createElement("button");
+      saveAmount.type = "button";
+      saveAmount.className = "admin-save-amount";
+      saveAmount.textContent = "Enregistrer le montant";
+      saveAmount.addEventListener("click", async () => {
+        const amount = Number(amountInput.value);
+        if (!Number.isSafeInteger(amount) || amount <= 0) {
+          feedbackBox.textContent = "Saisissez un montant entier supérieur à zéro.";
+          feedbackBox.className = "admin-feedback error";
+          return;
+        }
+        saveAmount.disabled = true;
+        saveAmount.textContent = "Enregistrement…";
+        try {
+          await updateDoc(doc(db, "orders", id), { amount });
+          data.amount = amount;
+          feedbackBox.textContent = "Montant enregistré. Le client peut télécharger sa facture.";
+          feedbackBox.className = "admin-feedback success";
+          saveAmount.textContent = "Montant enregistré ✓";
+        } catch (error) {
+          console.error("Enregistrement du montant :", error);
+          feedbackBox.textContent = "Montant non enregistré. Vérifiez les règles Firestore publiées.";
+          feedbackBox.className = "admin-feedback error";
+          saveAmount.textContent = "Réessayer";
+        } finally {
+          saveAmount.disabled = false;
+        }
+      });
+      amountControls.append(amountInput, saveAmount);
+      card.append(title, details, description, date, controls, amountControls);
       list.appendChild(card);
     });
   } catch (error) {
