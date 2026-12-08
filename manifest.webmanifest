@@ -11,7 +11,7 @@
   "theme_color": "#090b0d",
   "icons": [
     {
-      "src": "https://hastaproduction.github.io/Hasta-pro/images/logo.png",
+      "src": "./images/logo.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
