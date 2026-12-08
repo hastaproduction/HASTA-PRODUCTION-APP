@@ -192,7 +192,7 @@ async function showAccount(user) {
 
 
 
-/* FACTURE PDF CLIENT — SANS INDICATION DE PRIX */
+/* FACTURE PDF CLIENT — MISE EN PAGE PROFESSIONNELLE, SANS PRIX */
 function pdfSafeText(value) {
   return String(value ?? "")
     .normalize("NFKD").replace(/[\u0300-\u036f]/g, "")
@@ -200,64 +200,144 @@ function pdfSafeText(value) {
     .replace(/\\/g, "\\\\").replace(/\(/g, "\\(").replace(/\)/g, "\\)");
 }
 
-function downloadOrderInvoice({ id, data, clientName }) {
+async function loadInvoiceLogo() {
+  try {
+    const response = await fetch("https://hastaproduction.github.io/Hasta-pro/images/logo.png", { mode: "cors", cache: "force-cache" });
+    if (!response.ok) throw new Error("Logo indisponible");
+    const imageBlob = await response.blob();
+    const imageUrl = URL.createObjectURL(imageBlob);
+    try {
+      const image = new Image();
+      image.src = imageUrl;
+      await image.decode();
+      const canvas = document.createElement("canvas");
+      canvas.width = 320;
+      canvas.height = 320;
+      const context = canvas.getContext("2d");
+      context.fillStyle = "#090B0D";
+      context.fillRect(0, 0, canvas.width, canvas.height);
+      const scale = Math.min(280 / image.width, 280 / image.height);
+      const width = image.width * scale;
+      const height = image.height * scale;
+      context.drawImage(image, (320 - width) / 2, (320 - height) / 2, width, height);
+      return { base64: canvas.toDataURL("image/jpeg", 0.9).split(",")[1], width: canvas.width, height: canvas.height };
+    } finally {
+      URL.revokeObjectURL(imageUrl);
+    }
+  } catch (error) {
+    console.warn("Logo de facture non chargé, utilisation du monogramme HP :", error);
+    return null;
+  }
+}
+
+async function downloadOrderInvoice({ id, data, clientName }) {
   try {
     const dateValue = data.createdAt?.toDate ? data.createdAt.toDate() : (data.createdAt ? new Date(data.createdAt) : new Date());
     const date = Number.isNaN(dateValue.getTime()) ? new Date() : dateValue;
     const invoiceNumber = "HP-" + String(id).slice(-8).toUpperCase();
-    const rawLines = [
-      "HASTA PRODUCTION",
-      "La passion de la creativite",
-      "",
-      "FACTURE",
-      "Numero : " + invoiceNumber,
-      "Date : " + date.toLocaleDateString("fr-FR"),
-      "",
-      "CLIENT",
-      pdfSafeText(clientName || data.customerName || "Client"),
-      pdfSafeText(data.customerEmail || ""),
-      "",
-      "DETAIL DE LA COMMANDE",
-      "Service : " + pdfSafeText(data.service || "Service demande"),
-      "Description : " + pdfSafeText(data.description || "Aucune description"),
-      "",
-      "Merci pour votre confiance.",
-      "HASTA PRODUCTION - Mali"
-    ];
-    const lines = [];
-    for (const line of rawLines) {
-      let remaining = line;
-      while (remaining.length > 85) {
-        lines.push(remaining.slice(0, 85));
-        remaining = remaining.slice(85);
+    const dateText = date.toLocaleDateString("fr-FR", { day: "2-digit", month: "long", year: "numeric" });
+    const logo = await loadInvoiceLogo();
+    const commands = [];
+    const rect = (x, y, w, h, color) => commands.push(color + " rg " + x + " " + y + " " + w + " " + h + " re f");
+    const line = (x1, y1, x2, y2, color, width = 1) => commands.push(color + " RG " + width + " w " + x1 + " " + y1 + " m " + x2 + " " + y2 + " l S");
+    const text = (value, x, y, size = 10, font = "F1", color = "0.16 0.19 0.18") => {
+      commands.push("BT /" + font + " " + size + " Tf " + color + " rg " + x + " " + y + " Td (" + pdfSafeText(value) + ") Tj ET");
+    };
+    const wrap = (value, max = 78) => {
+      const words = String(value || "").replace(/\s+/g, " ").trim().split(" ");
+      const result = [];
+      let row = "";
+      for (const word of words) {
+        if (!word) continue;
+        const next = row ? row + " " + word : word;
+        if (next.length > max && row) { result.push(row); row = word; }
+        else row = next;
       }
-      lines.push(remaining);
+      if (row) result.push(row);
+      return result.length ? result : ["Non renseignee"];
+    };
+
+    rect(0, 724, 595, 118, "0.035 0.043 0.051");
+    rect(0, 724, 595, 5, "0.208 0.91 0.459");
+    if (logo) {
+      commands.push("q 68 0 0 68 48 750 cm /Im1 Do Q");
+    } else {
+      commands.push("0.208 0.91 0.459 rg 48 750 68 68 re f");
+      text("HP", 62, 773, 25, "F2", "0.035 0.043 0.051");
     }
-    const commands = ["BT", "/F1 11 Tf", "50 790 Td", "14 TL"];
-    lines.slice(0, 48).forEach((line, index) => {
-      if (index) commands.push("T*");
-      const size = index === 0 ? 18 : (line === "FACTURE" ? 15 : 11);
-      commands.push("/F1 " + size + " Tf");
-      commands.push("(" + pdfSafeText(line) + ") Tj");
-    });
-    commands.push("ET");
+    text("HASTA PRODUCTION", 132, 791, 17, "F2", "1 1 1");
+    text("La passion de la creativite", 132, 770, 10, "F1", "0.78 0.83 0.80");
+    text("MALI", 132, 750, 9, "F2", "0.208 0.91 0.459");
+    text("FACTURE", 430, 790, 16, "F2", "1 1 1");
+    text("DOCUMENT CLIENT", 430, 772, 8, "F1", "0.78 0.83 0.80");
+
+    text("FACTURE N° " + invoiceNumber, 48, 686, 13, "F2", "0.08 0.12 0.10");
+    text("Date d'emission : " + dateText, 48, 665, 10);
+    line(48, 646, 547, 646, "0.208 0.91 0.459", 1.5);
+
+    rect(48, 535, 240, 91, "0.95 0.97 0.95");
+    rect(48, 620, 240, 6, "0.208 0.91 0.459");
+    text("FACTURE POUR", 62, 600, 9, "F2", "0.10 0.43 0.25");
+    text(clientName || data.customerName || "Client", 62, 579, 11, "F2");
+    const emailLines = wrap(data.customerEmail || "", 34).slice(0, 2);
+    emailLines.forEach((value, index) => text(value, 62, 560 - index * 13, 9, "F1", "0.35 0.39 0.37"));
+
+    rect(306, 535, 241, 91, "0.97 0.97 0.96");
+    rect(306, 620, 241, 6, "0.75 0.17 0.20");
+    text("INFORMATIONS", 320, 600, 9, "F2", "0.55 0.12 0.15");
+    text("Reference : " + invoiceNumber, 320, 579, 9);
+    text("Statut : " + (data.status || "Reçue"), 320, 560, 9);
+    text("Type : Facture de prestation", 320, 544, 9);
+
+    text("DETAILS DE LA PRESTATION", 48, 493, 11, "F2", "0.08 0.35 0.20");
+    rect(48, 459, 499, 23, "0.035 0.043 0.051");
+    text("SERVICE", 62, 467, 9, "F2", "1 1 1");
+    text("DESCRIPTION", 250, 467, 9, "F2", "1 1 1");
+    rect(48, 424, 499, 35, "0.96 0.97 0.96");
+    text(wrap(data.service || "Service demande", 28)[0].slice(0, 28), 62, 438, 9, "F2");
+    const descriptionLines = wrap(data.description || "Aucune description fournie.", 47).slice(0, 5);
+    descriptionLines.forEach((value, index) => text(value, 250, 443 - index * 13, 8));
+    line(48, 407, 547, 407, "0.83 0.86 0.83", 0.8);
+
+    text("INFORMATIONS COMPLEMENTAIRES", 48, 375, 9, "F2", "0.08 0.35 0.20");
+    text("Ce document confirme l'enregistrement de la prestation mentionnee ci-dessus.", 48, 354, 9);
+    text("Pour toute question, contactez HASTA PRODUCTION.", 48, 338, 9);
+    rect(48, 250, 499, 1, "0.208 0.91 0.459");
+    text("Merci pour votre confiance !", 48, 222, 13, "F2", "0.08 0.35 0.20");
+    text("HASTA PRODUCTION", 48, 195, 10, "F2");
+    text("La passion de la creativite", 48, 179, 9, "F1", "0.38 0.42 0.39");
+    text("Mali", 48, 163, 9, "F1", "0.38 0.42 0.39");
+    text("Document genere automatiquement", 365, 179, 8, "F1", "0.48 0.51 0.49");
+    text("Facture sans indication de prix", 365, 163, 8, "F1", "0.48 0.51 0.49");
+    rect(0, 0, 595, 9, "0.035 0.043 0.051");
+
     const stream = commands.join("\n");
     const objects = [
       "<< /Type /Catalog /Pages 2 0 R >>",
       "<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
-      "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>",
+      "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> " + (logo ? "/XObject << /Im1 7 0 R >> " : "") + ">> /Contents 6 0 R >>",
       "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>",
+      "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>",
       "<< /Length " + stream.length + " >>\nstream\n" + stream + "\nendstream"
     ];
+    if (logo) {
+      const binary = atob(logo.base64);
+      let hex = "";
+      for (let i = 0; i < binary.length; i++) hex += binary.charCodeAt(i).toString(16).padStart(2, "0");
+      objects.push("<< /Type /XObject /Subtype /Image /Width " + logo.width + " /Height " + logo.height + " /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter [/ASCIIHexDecode /DCTDecode] /Length " + (hex.length + 1) + " >>\nstream\n" + hex + ">\nendstream");
+    }
+
     let pdf = "%PDF-1.4\n";
     const offsets = [0];
-    objects.forEach((obj, i) => {
+    objects.forEach((object, index) => {
       offsets.push(pdf.length);
-      pdf += (i + 1) + " 0 obj\n" + obj + "\nendobj\n";
+      pdf += (index + 1) + " 0 obj\n" + object + "\nendobj\n";
     });
     const xrefOffset = pdf.length;
     pdf += "xref\n0 " + (objects.length + 1) + "\n0000000000 65535 f \n";
-    for (let i = 1; i < offsets.length; i++) pdf += String(offsets[i]).padStart(10, "0") + " 00000 n \n";
+    for (let index = 1; index < offsets.length; index++) {
+      pdf += String(offsets[index]).padStart(10, "0") + " 00000 n \n";
+    }
     pdf += "trailer\n<< /Size " + (objects.length + 1) + " /Root 1 0 R >>\nstartxref\n" + xrefOffset + "\n%%EOF";
     const blob = new Blob([pdf], { type: "application/pdf" });
     const url = URL.createObjectURL(blob);
