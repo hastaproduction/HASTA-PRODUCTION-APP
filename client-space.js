@@ -199,9 +199,9 @@ async function loadClientNotifications(user) {
     pushButton.addEventListener("click", () => enablePushNotifications(user, pushButton, pushStatus));
   }
   if (pushButton && "Notification" in window && Notification.permission === "granted") {
-    pushButton.textContent = "Notifications autorisées sur ce téléphone";
-    pushButton.disabled = true;
-    if (pushStatus) pushStatus.textContent = "Autorisation accordée. L'envoi des alertes sera activé après la configuration du serveur.";
+    pushButton.textContent = "Terminer l'activation des notifications";
+    pushButton.disabled = false;
+    if (pushStatus) pushStatus.textContent = "Autorisation accordée. Appuyez sur le bouton pour enregistrer ce téléphone auprès de Firebase.";
   }
   list.replaceChildren();
   messageBox.textContent = "Chargement des notifications…";
