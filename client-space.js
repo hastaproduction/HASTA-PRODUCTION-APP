@@ -132,6 +132,31 @@ async function showAccount(user) {
 
 /* NOTIFICATIONS PUSH ANDROID / WEB */
 async function enablePushNotifications(user, button, statusBox) {
+  if (window.HastaNativePush?.isNative) {
+    button.disabled = true;
+    button.textContent = "Activation…";
+    try {
+      const token = await window.HastaNativePush.register();
+      await setDoc(doc(db, "users", user.uid), {
+        fcmToken: token,
+        fcmTokenUpdatedAt: new Date().toISOString(),
+        fcmPlatform: "android"
+      }, { merge: true });
+      statusBox.textContent = "Notifications Android activées sur cet appareil.";
+      button.textContent = "Notifications activées";
+      await window.HastaNativePush.onReceived(notification => {
+        const title = notification.title || "HASTA PRODUCTION";
+        const body = notification.body || "Une mise à jour est disponible.";
+        statusBox.textContent = title + " — " + body;
+      });
+    } catch (error) {
+      console.error("Activation des notifications Android natives :", error);
+      statusBox.textContent = error.message || "Impossible d'activer les notifications natives.";
+      button.disabled = false;
+      button.textContent = "Réessayer l'activation";
+    }
+    return;
+  }
   if (!("Notification" in window) || !("serviceWorker" in navigator)) {
     statusBox.textContent = "Ce navigateur ne prend pas en charge les notifications push.";
     return;
@@ -198,7 +223,11 @@ async function loadClientNotifications(user) {
     pushButton.dataset.bound = "true";
     pushButton.addEventListener("click", () => enablePushNotifications(user, pushButton, pushStatus));
   }
-  if (pushButton && "Notification" in window && Notification.permission === "granted") {
+  if (pushButton && window.HastaNativePush?.isNative) {
+    pushButton.textContent = "Activer les notifications sur mon téléphone";
+    pushButton.disabled = false;
+    if (pushStatus) pushStatus.textContent = "Recevez les alertes de vos commandes sur cet appareil Android.";
+  } else if (pushButton && "Notification" in window && Notification.permission === "granted") {
     pushButton.textContent = "Terminer l'activation des notifications";
     pushButton.disabled = false;
     if (pushStatus) pushStatus.textContent = "Autorisation accordée. Appuyez sur le bouton pour enregistrer ce téléphone auprès de Firebase.";
