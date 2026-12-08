@@ -20,9 +20,17 @@ service cloud.firestore {
         && resource.data.userId == request.auth.uid);
       allow update: if isAdmin()
         && request.resource.data.diff(resource.data).affectedKeys()
-          .hasOnly(["status"])
-        && request.resource.data.status
-          in ["Reçue", "En cours", "Terminée", "Annulée"];
+          .hasOnly(["status", "amount"])
+        && (
+          !("status" in request.resource.data)
+          || request.resource.data.status
+            in ["Reçue", "En cours", "Terminée", "Annulée"]
+        )
+        && (
+          !("amount" in request.resource.data)
+          || (request.resource.data.amount is int
+            && request.resource.data.amount > 0)
+        );
       allow delete: if false;
     }
 
