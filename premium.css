@@ -1112,3 +1112,23 @@ header{background:rgba(9,11,13,.76)!important}
 @media(max-width:760px){
   html{background-attachment:scroll!important}
 }
+
+
+/* PHOTO DE FOND — VISIBILITE RENFORCEE */
+html{
+  background-image:
+    linear-gradient(110deg,rgba(3,7,5,.18),rgba(3,7,5,.12) 48%,rgba(3,7,5,.08)),
+    url("./file_00000000fb5c81f4aae121ebe0b1c378.png")!important;
+  background-position:center center!important;
+  background-size:cover!important;
+  background-repeat:no-repeat!important;
+}
+body{background:transparent!important}
+main,main>section,.hero,.about,.client-section{
+  background-color:rgba(5,9,7,.12)!important;
+  background-image:none!important;
+}
+header{background:rgba(9,11,13,.52)!important}
+.card,.testimonial-card,.contact-panel,.order-form,.client-panel{
+  background-color:rgba(8,15,10,.72)!important;
+}
