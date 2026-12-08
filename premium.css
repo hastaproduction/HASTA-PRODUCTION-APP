@@ -1132,3 +1132,12 @@ header{background:rgba(9,11,13,.52)!important}
 .card,.testimonial-card,.contact-panel,.order-form,.client-panel{
   background-color:rgba(8,15,10,.72)!important;
 }
+
+
+/* DECALAGE LEGER DE LA PHOTO VERS LA GAUCHE */
+html{
+  background-position:38% center!important;
+}
+@media(max-width:760px){
+  html{background-position:38% center!important}
+}
