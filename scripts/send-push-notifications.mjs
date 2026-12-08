@@ -140,7 +140,9 @@ for (const item of pending) {
       if (invalidToken) {
         await updateNotification(document.name, "failed", { pushError: "Jeton FCM invalide ou expiré" });
       }
-      throw new Error(fcmError);
+      const sendError = new Error(fcmError);
+      sendError.status = fcmResponse.status;
+      throw sendError;
     }
 
     await updateNotification(document.name, "sent", { pushSentAt: new Date().toISOString() });
