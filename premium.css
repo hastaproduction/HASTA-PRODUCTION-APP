@@ -1134,10 +1134,10 @@ header{background:rgba(9,11,13,.52)!important}
 }
 
 
-/* PHOTO DE FOND LEGEREMENT DECALÉE DEPUIS LE BORD DROIT */
+/* PHOTO DE FOND DECALÉE UN PEU PLUS VERS LA GAUCHE */
 html{
-  background-position:90% 50%!important;
+  background-position:82% 50%!important;
 }
 @media(max-width:760px){
-  html{background-position:90% 50%!important}
+  html{background-position:82% 50%!important}
 }
