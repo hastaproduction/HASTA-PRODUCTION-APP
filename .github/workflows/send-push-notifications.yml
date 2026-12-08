@@ -1,0 +1,35 @@
+name: Send HASTA PRODUCTION push notifications
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "*/5 * * * *"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hasta-push-notifications
+  cancel-in-progress: false
+
+jobs:
+  send-push:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Get source code
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install Google authentication library
+        run: npm install --no-save google-auth-library
+
+      - name: Send pending notifications through Firebase
+        env:
+          FIREBASE_PROJECT_ID: hasta-production-fe12d
+          FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
+        run: node scripts/send-push-notifications.mjs
