@@ -1082,3 +1082,15 @@ input,select,textarea{max-width:100%;min-width:0}
 @media(prefers-reduced-motion:reduce){
   .order-progress-fill{transition:none}
 }
+
+
+/* ===== FACTURES ET MONTANTS DES COMMANDES ===== */
+.client-order-amount,.client-order-amount-pending{margin:12px 0 8px!important;font-weight:800;color:#7cf5a5!important;font-size:.9rem}
+.client-order-amount-pending{color:#aab9ae!important;font-weight:600}
+.invoice-download,.admin-save-amount{width:100%;min-height:44px;padding:10px 13px;border:1px solid #35e875;border-radius:9px;background:rgba(53,232,117,.1);color:#75f5a2;font:inherit;font-size:.82rem;font-weight:800;cursor:pointer}
+.invoice-download{margin-top:5px}
+.invoice-download:hover,.admin-save-amount:hover{background:#35e875;color:#06100a}
+.admin-amount-controls{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px;margin-top:10px}
+.admin-amount-controls input{width:100%;min-width:0;min-height:44px;padding:9px 11px;border:1px solid #3a5842;border-radius:9px;background:#080f0a;color:#fff;font:inherit}
+.admin-save-amount:disabled{opacity:.6;cursor:wait}
+@media(max-width:480px){.admin-amount-controls{grid-template-columns:1fr}}
