@@ -87,21 +87,21 @@ jobs:
           adaptive = res / "mipmap-anydpi-v26"
           adaptive.mkdir(parents=True, exist_ok=True)
           (adaptive / "ic_launcher.xml").write_text(
-              '<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">\\n'
-              '    <background android:drawable="@color/ic_launcher_background"/>\\n'
-              '    <foreground android:drawable="@mipmap/ic_launcher_foreground"/>\\n'
-              '</adaptive-icon>\\n'
+              '<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">\n'
+              '    <background android:drawable="@color/ic_launcher_background"/>\n'
+              '    <foreground android:drawable="@mipmap/ic_launcher_foreground"/>\n'
+              '</adaptive-icon>\n'
           )
           (adaptive / "ic_launcher_round.xml").write_text(
-              '<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">\\n'
-              '    <background android:drawable="@color/ic_launcher_background"/>\\n'
-              '    <foreground android:drawable="@mipmap/ic_launcher_foreground"/>\\n'
-              '</adaptive-icon>\\n'
+              '<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">\n'
+              '    <background android:drawable="@color/ic_launcher_background"/>\n'
+              '    <foreground android:drawable="@mipmap/ic_launcher_foreground"/>\n'
+              '</adaptive-icon>\n'
           )
           values = res / "values"
           values.mkdir(parents=True, exist_ok=True)
           (values / "ic_launcher_background.xml").write_text(
-              '<resources><color name="ic_launcher_background">#090B0D</color></resources>\\n'
+              '<resources><color name="ic_launcher_background">#090B0D</color></resources>\n'
           )
           PY
 
