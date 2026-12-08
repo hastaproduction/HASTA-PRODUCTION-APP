@@ -198,7 +198,7 @@ async function loadClientNotifications(user) {
     pushButton.dataset.bound = "true";
     pushButton.addEventListener("click", () => enablePushNotifications(user, pushButton, pushStatus));
   }
-  if (pushButton && Notification.permission === "granted") {
+  if (pushButton && "Notification" in window && Notification.permission === "granted") {
     pushButton.textContent = "Notifications autorisées sur ce téléphone";
     pushButton.disabled = true;
     if (pushStatus) pushStatus.textContent = "Autorisation accordée. L'envoi des alertes sera activé après la configuration du serveur.";
@@ -364,6 +364,7 @@ async function showAdminDashboard(user) {
               status: newStatus,
               message: statusMessages[newStatus] || ("Le statut de votre commande est : " + newStatus + "."),
               read: false,
+              pushStatus: "pending",
               createdAt: new Date().toISOString()
             });
             data.status = newStatus;
