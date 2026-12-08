@@ -1134,10 +1134,10 @@ header{background:rgba(9,11,13,.52)!important}
 }
 
 
-/* DECALAGE LEGER DE LA PHOTO VERS LA GAUCHE */
+/* CENTRAGE DE LA PHOTO AVEC LA FILLE ET L'ORDINATEUR */
 html{
-  background-position:38% center!important;
+  background-position:center center!important;
 }
 @media(max-width:760px){
-  html{background-position:38% center!important}
+  html{background-position:center center!important}
 }
