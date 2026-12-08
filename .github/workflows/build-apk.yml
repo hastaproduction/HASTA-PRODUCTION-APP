@@ -8,6 +8,9 @@ on:
       - 'confidentialite.html'
       - 'manifest.webmanifest'
       - 'service-worker.js'
+      - 'client-space.js'
+      - 'premium.css'
+      - 'premium.js'
       - 'package.json'
       - 'capacitor.config.json'
       - '.github/workflows/build-apk.yml'
@@ -43,6 +46,9 @@ jobs:
           cp confidentialite.html www/confidentialite.html
           cp manifest.webmanifest www/manifest.webmanifest
           cp service-worker.js www/service-worker.js
+          cp client-space.js www/client-space.js
+          cp premium.css www/premium.css
+          cp premium.js www/premium.js
           curl -L --fail --silent --show-error 'https://hastaproduction.github.io/Hasta-pro/images/logo.png' -o www/images/logo.png
 
       - name: Generate Android project
