@@ -33,7 +33,7 @@ self.addEventListener("notificationclick", event => {
   }));
 });
 
-const CACHE_NAME = "hasta-production-app-v4";
+const CACHE_NAME = "hasta-production-app-v5";
 const APP_SHELL = ["./", "./index.html", "./confidentialite.html", "./manifest.webmanifest"];
 
 self.addEventListener("install", event => {
