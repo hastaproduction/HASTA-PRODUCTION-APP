@@ -778,6 +778,7 @@ header{background:rgba(7,11,9,.94)}
 /* BASCULE ENTRE AFFICHAGE MOBILE ET ORDINATEUR */
 .desktop-switch{white-space:nowrap;cursor:pointer;font:inherit;font-weight:800}
 @media(max-width:760px){
+  .desktop-switch-mobile{display:inline-flex;justify-content:center;width:100%;min-height:44px}
   .desktop-switch{display:inline-flex;padding:9px 10px;font-size:.72rem;min-height:40px}
   .nav{gap:8px}
   .brand{min-width:0}
@@ -880,6 +881,7 @@ HASTA <span>PRODUCTION</span>
 <a class="btn" href="#services">Découvrir nos services ↗</a>
 <a class="btn btn-outline" href="#realisations">Voir nos réalisations</a>
 <button class="btn btn-install" id="installAppBtn" type="button">＋ Installer l'application</button>
+<button class="btn btn-outline desktop-switch-mobile" id="desktopModeBtnMobile" type="button" aria-pressed="false">Version ordinateur</button>
 </div>
 
 <div class="hero-note">
@@ -1320,12 +1322,14 @@ HASTA <span>PRODUCTION</span>
 <script>
 
 /* MODE ORDINATEUR / MODE MOBILE */
-const desktopModeBtn = document.getElementById("desktopModeBtn");
+const desktopModeButtons = [document.getElementById("desktopModeBtn"), document.getElementById("desktopModeBtnMobile")].filter(Boolean);
 const desktopViewport = document.querySelector('meta[name="viewport"]');
 function setDesktopMode(enabled) {
   document.body.classList.toggle("desktop-mode", enabled);
-  desktopModeBtn.setAttribute("aria-pressed", String(enabled));
-  desktopModeBtn.textContent = enabled ? "Version mobile" : "Version ordinateur";
+  desktopModeButtons.forEach(button => {
+    button.setAttribute("aria-pressed", String(enabled));
+    button.textContent = enabled ? "Version mobile" : "Version ordinateur";
+  });
   if (desktopViewport) {
     desktopViewport.setAttribute("content", enabled
       ? "width=1024, initial-scale=0.4, viewport-fit=cover"
@@ -1336,9 +1340,9 @@ function setDesktopMode(enabled) {
 let savedDisplayMode = "mobile";
 try { savedDisplayMode = localStorage.getItem("hastaDisplayMode") || "mobile"; } catch (e) {}
 setDesktopMode(savedDisplayMode === "desktop");
-desktopModeBtn.addEventListener("click", () => {
+desktopModeButtons.forEach(button => button.addEventListener("click", () => {
   setDesktopMode(!document.body.classList.contains("desktop-mode"));
-});
+}));
 
 /* MENU MOBILE */
 
