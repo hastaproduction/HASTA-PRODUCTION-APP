@@ -39,10 +39,11 @@ html{scroll-behavior:smooth}
 body{
 margin:0;
 background-color:var(--bg);
-background-image:linear-gradient(rgba(5,7,8,.48),rgba(5,7,8,.72)),url("images/fondo-hasta.jpg");
+background-image:linear-gradient(rgba(5,7,8,.38),rgba(5,7,8,.62)),url("./images/fondo-hasta.jpg");
 background-size:cover;
 background-position:82% center;
-background-attachment:fixed;
+background-repeat:no-repeat;
+background-attachment:scroll;
 color:var(--text);
 font-family:Inter,Arial,sans-serif;
 line-height:1.6
@@ -147,9 +148,11 @@ font-size:1.2rem
 position:relative;
 overflow:hidden;
 padding:105px 0 92px;
-background:
-linear-gradient(90deg,rgba(5,8,7,.76),rgba(5,8,7,.28)),
-url("images/fondo-hasta.jpg") 82% center / cover no-repeat
+background-color:#090b0d;
+background-image:linear-gradient(90deg,rgba(5,8,7,.64),rgba(5,8,7,.20)),url("./images/fondo-hasta.jpg") !important;
+background-position:82% center !important;
+background-size:cover !important;
+background-repeat:no-repeat !important;
 }
 .hero:after{
 content:"";
@@ -739,7 +742,8 @@ header{background:rgba(7,11,9,.94)}
 #backToTop{display:none;position:fixed;bottom:88px;right:18px;z-index:9998;width:44px;height:44px;border:1px solid #35e875;background:#102016;color:#35e875;border-radius:50%;font-size:24px;box-shadow:0 8px 25px #0008}
 .app-bottom-nav{display:none}
 @media(max-width:760px){
-  body{padding-bottom:76px}
+  body{padding-bottom:76px;background-attachment:scroll}
+  .hero{background-image:linear-gradient(90deg,rgba(5,8,7,.58),rgba(5,8,7,.18)),url("./images/fondo-hasta.jpg") !important;background-position:82% center !important;background-size:cover !important;background-repeat:no-repeat !important;}
   header{position:sticky;top:0}
   .nav{height:66px}
   .brand-image{width:40px;height:40px}
