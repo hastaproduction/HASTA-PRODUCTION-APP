@@ -1504,19 +1504,45 @@ if (installAppBtn) {
     if ('serviceWorker' in navigator) { window.addEventListener('load', () => navigator.serviceWorker.register('./service-worker.js', { updateViaCache: 'none' }).catch(console.error)); }
   </script>
 
-<nav class="app-bottom-nav" aria-label="Navigation rapide de l'application">
-  <a href="#accueil" class="active"><span>⌂</span><span>Accueil</span></a>
-  <a href="#services"><span>✦</span><span>Services</span></a>
-  <a href="#realisations"><span>▧</span><span>Portfolio</span></a>
-  <a href="#commande"><span>＋</span><span>Commander</span></a>
-  <a href="#contact"><span>☏</span><span>Contact</span></a>
+<nav class="app-bottom-nav" aria-label="Navigation principale de l'application">
+  <a href="#accueil" class="active" aria-current="page"><span aria-hidden="true">⌂</span><span>Accueil</span></a>
+  <a href="#services"><span aria-hidden="true">✦</span><span>Services</span></a>
+  <a href="#realisations"><span aria-hidden="true">▧</span><span>Réalisations</span></a>
+  <a href="#commande"><span aria-hidden="true">＋</span><span>Commandes</span></a>
+  <a href="#espace-client"><span aria-hidden="true">◎</span><span>Profil</span></a>
 </nav>
 <script>
-  const appNavLinks = document.querySelectorAll(".app-bottom-nav a");
-  appNavLinks.forEach(link => link.addEventListener("click", () => {
-    appNavLinks.forEach(item => item.classList.remove("active"));
-    link.classList.add("active");
-  }));
+  /* Navigation inférieure : état actif au toucher et pendant le défilement */
+  const appNavLinks = Array.from(document.querySelectorAll(".app-bottom-nav a"));
+  const appNavSections = appNavLinks
+    .map(link => document.querySelector(link.getAttribute("href")))
+    .filter(Boolean);
+
+  function setActiveAppNav(sectionId) {
+    appNavLinks.forEach(link => {
+      const active = link.getAttribute("href") === "#" + sectionId;
+      link.classList.toggle("active", active);
+      if (active) link.setAttribute("aria-current", "page");
+      else link.removeAttribute("aria-current");
+    });
+  }
+
+  appNavLinks.forEach(link => {
+    link.addEventListener("click", () => {
+      setActiveAppNav(link.getAttribute("href").slice(1));
+    });
+  });
+
+  if ("IntersectionObserver" in window) {
+    const appNavObserver = new IntersectionObserver(entries => {
+      const visible = entries
+        .filter(entry => entry.isIntersecting)
+        .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+      if (visible) setActiveAppNav(visible.target.id);
+    }, { rootMargin: "-22% 0px -58% 0px", threshold: [0, 0.15, 0.35] });
+
+    appNavSections.forEach(section => appNavObserver.observe(section));
+  }
 </script>
 
   <script src="premium.js?v=2" defer></script>
