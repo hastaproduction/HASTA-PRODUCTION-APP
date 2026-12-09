@@ -13,6 +13,7 @@ on:
       - 'premium.js'
       - 'package.json'
       - 'native-push-entry.js'
+      - 'images/**'
       - 'capacitor.config.json'
       - '.github/workflows/build-apk.yml'
 
@@ -51,6 +52,7 @@ jobs:
           cp premium.css www/premium.css
           cp premium.js www/premium.js
           curl -L --fail --silent --show-error 'https://hastaproduction.github.io/Hasta-pro/images/logo.png' -o www/images/logo.png
+          cp images/fondo-hasta.jpg www/images/fondo-hasta.jpg
 
       - name: Generate Android project
         run: npx cap add android
